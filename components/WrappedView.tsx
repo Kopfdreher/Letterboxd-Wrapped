@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { toPng } from 'html-to-image'
 import { motion } from 'motion/react'
 import { Download, Loader2 } from 'lucide-react'
 import type { WrappedData } from '@/lib/analytics'
@@ -22,6 +21,7 @@ export function WrappedView({
     if (!shareCardRef.current) return
     setExporting(true)
     try {
+      const { toPng } = await import('html-to-image')
       const dataUrl = await toPng(shareCardRef.current, {
         width: 360,
         height: 640,
@@ -57,12 +57,12 @@ export function WrappedView({
           type="button"
           onClick={handleDownload}
           disabled={exporting}
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-100 transition hover:border-emerald-500 hover:text-emerald-400 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-100 transition hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 disabled:opacity-50"
         >
           {exporting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4" aria-hidden="true" />
           )}
           {exporting ? 'Exporting...' : 'Download 9:16 Card'}
         </button>

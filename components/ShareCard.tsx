@@ -96,12 +96,15 @@ export function ShareCard({
                     className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900"
                   >
                     {take.posterUrl ? (
-                      <img
-                        src={take.posterUrl}
-                        alt={take.title}
-                        crossOrigin="anonymous"
-                        className="h-28 w-full object-cover"
-                      />
+                      <>
+                        {/* oxlint-disable-next-line next/no-img-element */}
+                        <img
+                          src={take.posterUrl}
+                          alt={take.title}
+                          crossOrigin="anonymous"
+                          className="h-28 w-full object-cover"
+                        />
+                      </>
                     ) : (
                       <div className="flex h-28 items-center justify-center bg-zinc-800 text-[10px] text-zinc-500">
                         No poster

@@ -66,19 +66,25 @@ export default function HomePage() {
           onDemo={handleDemo}
         />
 
-        {loading && (
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-400">
+        {loading ? (
+          <div
+            role="status"
+            className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-400"
+          >
             Fetching Letterboxd RSS and enriching with TMDB...
           </div>
-        )}
+        ) : null}
 
-        {error && (
-          <div className="rounded-2xl border border-red-900/60 bg-red-950/40 p-4 text-center text-red-300">
+        {error ? (
+          <div
+            role="alert"
+            className="rounded-2xl border border-red-900/60 bg-red-950/40 p-4 text-center text-red-300"
+          >
             {error}
           </div>
-        )}
+        ) : null}
 
-        {data && <WrappedView data={data} onExportError={setError} />}
+        {data ? <WrappedView data={data} onExportError={setError} /> : null}
 
         <footer className="border-t border-zinc-800 pt-6 text-center text-xs text-zinc-500">
           This product uses the TMDB API but is not endorsed or certified by

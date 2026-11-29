@@ -23,7 +23,9 @@ export function BarList({
             <li key={item.name} className="space-y-1">
               <div className="flex justify-between text-sm">
                 <span className="truncate pr-2 text-zinc-100">{item.name}</span>
-                <span className="font-mono text-zinc-400">{item.count}</span>
+                <span className="font-mono tabular-nums text-zinc-400">
+                  {item.count}
+                </span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
                 <motion.div

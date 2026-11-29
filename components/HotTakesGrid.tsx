@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { motion } from 'motion/react'
 import { Flame } from 'lucide-react'
 import type { HotTake } from '@/lib/analytics'
@@ -8,7 +9,7 @@ export function HotTakesGrid({ hotTakes }: { hotTakes: HotTake[] }) {
   return (
     <section className="space-y-4">
       <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-400">
-        <Flame className="h-4 w-4 text-orange-400" />
+        <Flame className="h-4 w-4 text-orange-400" aria-hidden="true" />
         Top 3 Hottest Takes (You vs. TMDB)
       </h2>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -23,9 +24,12 @@ export function HotTakesGrid({ hotTakes }: { hotTakes: HotTake[] }) {
               className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60"
             >
               {take.posterUrl ? (
-                <img
+                <Image
                   src={take.posterUrl}
                   alt={take.title}
+                  width={342}
+                  height={513}
+                  unoptimized
                   className="h-64 w-full object-cover"
                 />
               ) : (
