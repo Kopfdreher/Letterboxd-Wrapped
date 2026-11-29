@@ -11,6 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Project Overview: Letterboxd Wrapped (Stateless MVP)
 
 ### Stack & Constraints
+
 - **Framework:** Next.js (App Router, TypeScript) + Tailwind CSS.
 - **Dependencies:** Keep external packages to **only 2** on top of Next.js + Tailwind:
   - `fast-xml-parser` — parses Letterboxd RSS XML while preserving `letterboxd:*` and `tmdb:*` tags.
@@ -22,8 +23,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Stateless:** No database or cache; one Route Handler handles the entire pipeline per request.
 
 ### Architecture & File Map
+
 ```text
-src/
+letterboxd-wrapped/
 ├── app/
 │   ├── page.tsx                         # Username input, loading state, 2026 / Last-50 views, Demo Profile, TMDB attribution
 │   └── api/wrapped/[username]/route.ts  # Orchestrator (export const maxDuration = 30)
@@ -34,4 +36,5 @@ src/
 ```
 
 ### Environment Variables
+
 - `TMDB_ACCESS_TOKEN`: Required for `GET /3/movie/{id}?append_to_response=credits` requests.

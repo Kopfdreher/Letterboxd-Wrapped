@@ -10,6 +10,7 @@ Built on Next.js (App Router, TypeScript) and Tailwind CSS with **only 2 extra p
 - **`p-queue`** — Throttles TMDB API requests (`concurrency: 10`, `intervalCap: 20`, `interval: 1000`).
 
 Everything else uses native APIs:
+
 - **HTTP & Retries:** Native `fetch` + `AbortSignal.timeout(5000)` + lightweight retry helper for `429`/`5xx`.
 - **Charts & UI:** Pure Tailwind CSS horizontal bars, grids, and transitions.
 - **State:** React `useState` holds the fetched Wrapped JSON so switching between **2026** and **Last 50** tabs makes zero extra API calls.
@@ -19,7 +20,7 @@ Everything else uses native APIs:
 No database or cache is used; a single Route Handler orchestrates the pipeline per request:
 
 ```text
-src/
+letterboxd-wrapped/
 ├── app/
 │   ├── page.tsx                         # Username input, loading state, 2026 / Last-50 views
 │   └── api/wrapped/[username]/route.ts  # Orchestrator (export const maxDuration = 30)
@@ -32,11 +33,13 @@ src/
 ## Getting Started
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Set your TMDB API read access token in `.env.local`:
+
    ```bash
    TMDB_ACCESS_TOKEN=your_tmdb_bearer_token
    ```
