@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { fetchLetterboxdRss } from '@/lib/letterboxd'
+import { fetchTmdbForEntries } from '@/lib/tmdb'
 
 export const maxDuration = 30
 
@@ -11,10 +12,17 @@ export async function GET(
 
   try {
     const entries = await fetchLetterboxdRss(username)
+    const tmdbMap = await fetchTmdbForEntries(entries)
+
+    const enriched = entries.map((entry) => ({
+      ...entry,
+      tmdb: tmdbMap.get(`${entry.mediaType}:${entry.tmdbId}`) ?? null,
+    }))
+
     return NextResponse.json({
       username,
       count: entries.length,
-      entries,
+      entries: enriched,
     })
   } catch (err) {
     const message = err instanceof Error ? err.message : 'UNKNOWN_ERROR'
