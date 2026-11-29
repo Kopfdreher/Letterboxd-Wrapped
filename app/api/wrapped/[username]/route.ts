@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { fetchLetterboxdRss } from '@/lib/letterboxd'
 import { fetchTmdbForEntries } from '@/lib/tmdb'
+import { buildWrapped } from '@/lib/analytics'
 
 export const maxDuration = 30
 
@@ -19,11 +20,7 @@ export async function GET(
       tmdb: tmdbMap.get(`${entry.mediaType}:${entry.tmdbId}`) ?? null,
     }))
 
-    return NextResponse.json({
-      username,
-      count: entries.length,
-      entries: enriched,
-    })
+    return NextResponse.json(buildWrapped(username, enriched))
   } catch (err) {
     const message = err instanceof Error ? err.message : 'UNKNOWN_ERROR'
 
@@ -38,7 +35,7 @@ export async function GET(
     }
 
     return NextResponse.json(
-      { error: 'Failed to fetch Letterboxd RSS feed.' },
+      { error: 'Failed to build wrapped data.' },
       { status: 502 },
     )
   }
