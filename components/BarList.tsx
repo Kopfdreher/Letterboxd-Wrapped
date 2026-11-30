@@ -4,9 +4,11 @@ import type { RankedItem } from '@/lib/analytics'
 export function BarList({
   title,
   items,
+  showAvatars = false,
 }: {
   title: string
   items: RankedItem[]
+  showAvatars?: boolean
 }) {
   const max = Math.max(...items.map((i) => i.count), 1)
 
@@ -21,9 +23,28 @@ export function BarList({
         <ul className="space-y-3">
           {items.map((item, idx) => (
             <li key={item.name} className="space-y-1">
-              <div className="flex justify-between text-sm">
-                <span className="truncate pr-2 text-zinc-100">{item.name}</span>
-                <span className="font-mono tabular-nums text-zinc-400">
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  {showAvatars &&
+                    (item.profileUrl ? (
+                      <img
+                        src={item.profileUrl}
+                        alt={item.name}
+                        className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
+                      />
+                    ) : (
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xs font-semibold text-zinc-400 ring-1 ring-zinc-700">
+                        {item.name.charAt(0).toUpperCase()}
+                      </span>
+                    ))}
+                  <span className="truncate text-zinc-100">{item.name}</span>
+                </div>
+                <span className="shrink-0 font-mono tabular-nums text-zinc-400">
+                  {item.averageRating !== null && (
+                    <span className="mr-2 text-emerald-400/90">
+                      {item.averageRating}★
+                    </span>
+                  )}
                   {item.count}
                 </span>
               </div>

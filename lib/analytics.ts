@@ -8,6 +8,8 @@ export interface EnrichedEntry extends LetterboxdEntry {
 export interface RankedItem {
   name: string
   count: number
+  averageRating: number | null
+  profileUrl?: string | null
 }
 
 export interface HotTake {
@@ -15,6 +17,12 @@ export interface HotTake {
   userRating: number
   tmdbRating: number
   diff: number
+  posterUrl: string | null
+}
+
+export interface RewatchItem {
+  title: string
+  count: number
   posterUrl: string | null
 }
 
@@ -28,28 +36,116 @@ export interface WrappedData {
   averageRating: number | null
   averageTmdbRating: number | null
   topGenres: RankedItem[]
+  mostLovedGenre: RankedItem | null
+  mostDislikedGenre: RankedItem | null
   topDirectors: RankedItem[]
+  mostLovedDirector: RankedItem | null
+  mostDislikedDirector: RankedItem | null
   topCast: RankedItem[]
+  topDecade: RankedItem | null
   decades: RankedItem[]
   hotTakes: HotTake[]
+  topRewatches: RewatchItem[]
 }
 
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w500'
+const TMDB_PROFILE_BASE = 'https://image.tmdb.org/t/p/w185'
 
 const toPosterUrl = (path: string | null | undefined) =>
   path ? `${TMDB_IMAGE_BASE}${path}` : null
 
+const toProfileUrl = (path: string | null | undefined) =>
+  path ? `${TMDB_PROFILE_BASE}${path}` : null
+
 const round1 = (n: number) => Math.round(n * 10) / 10
 
-const countTop = (values: string[], limit = 5): RankedItem[] => {
-  const counts = new Map<string, number>()
-  for (const val of values) {
-    counts.set(val, (counts.get(val) ?? 0) + 1)
+interface StatBucket {
+  count: number
+  ratingSum: number
+  ratedCount: number
+  profilePath: string | null
+}
+
+const recordStat = (
+  map: Map<string, StatBucket>,
+  name: string,
+  rating: number | null,
+  profilePath: string | null = null,
+) => {
+  const existing = map.get(name)
+  if (existing) {
+    existing.count++
+    if (rating !== null) {
+      existing.ratingSum += rating
+      existing.ratedCount++
+    }
+    if (!existing.profilePath && profilePath) {
+      existing.profilePath = profilePath
+    }
+  } else {
+    map.set(name, {
+      count: 1,
+      ratingSum: rating ?? 0,
+      ratedCount: rating !== null ? 1 : 0,
+      profilePath,
+    })
   }
-  return [...counts.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+const toRankedItems = (
+  map: Map<string, StatBucket>,
+  includeProfile = false,
+): RankedItem[] =>
+  [...map.entries()].map(([name, bucket]) => ({
+    name,
+    count: bucket.count,
+    averageRating:
+      bucket.ratedCount > 0
+        ? round1(bucket.ratingSum / bucket.ratedCount)
+        : null,
+    ...(includeProfile ? { profileUrl: toProfileUrl(bucket.profilePath) } : {}),
+  }))
+
+const sortByCountThenRating = (
+  items: RankedItem[],
+  limit: number,
+): RankedItem[] =>
+  [...items]
+    .sort(
+      (a, b) =>
+        b.count - a.count ||
+        (b.averageRating ?? -1) - (a.averageRating ?? -1) ||
+        a.name.localeCompare(b.name),
+    )
     .slice(0, limit)
+
+const pickByRating = (
+  map: Map<string, StatBucket>,
+  direction: 'highest' | 'lowest',
+  includeProfile = false,
+): RankedItem | null => {
+  const entries = [...map.entries()].filter(([, b]) => b.ratedCount > 0)
+  if (entries.length === 0) return null
+
+  const multiRated = entries.filter(([, b]) => b.ratedCount >= 2)
+  const pool = multiRated.length > 0 ? multiRated : entries
+
+  pool.sort(([nameA, a], [nameB, b]) => {
+    const avgA = a.ratingSum / a.ratedCount
+    const avgB = b.ratingSum / b.ratedCount
+    if (avgA !== avgB) {
+      return direction === 'highest' ? avgB - avgA : avgA - avgB
+    }
+    return b.count - a.count || nameA.localeCompare(nameB)
+  })
+
+  const [name, bucket] = pool[0]
+  return {
+    name,
+    count: bucket.count,
+    averageRating: round1(bucket.ratingSum / bucket.ratedCount),
+    ...(includeProfile ? { profileUrl: toProfileUrl(bucket.profilePath) } : {}),
+  }
 }
 
 export const buildWrapped = (
@@ -63,30 +159,55 @@ export const buildWrapped = (
 
   const userRatings: number[] = []
   const tmdbRatings: number[] = []
-  const genres: string[] = []
-  const directors: string[] = []
-  const cast: string[] = []
-  const decades: string[] = []
+  const genreStats = new Map<string, StatBucket>()
+  const directorStats = new Map<string, StatBucket>()
+  const castStats = new Map<string, StatBucket>()
+  const decadeStats = new Map<string, StatBucket>()
   const hotTakeMap = new Map<string, HotTake>()
+  const rewatchMap = new Map<string, RewatchItem>()
 
   for (const entry of entries) {
     if (entry.mediaType === 'tv') tvCount++
     else movieCount++
 
-    if (entry.rewatch) rewatchCount++
+    if (entry.rewatch) {
+      rewatchCount++
+      const key = entry.tmdb?.key ?? entry.title
+      const existing = rewatchMap.get(key)
+      if (existing) {
+        existing.count++
+      } else {
+        rewatchMap.set(key, {
+          title: entry.title,
+          count: 1,
+          posterUrl: toPosterUrl(entry.tmdb?.posterPath),
+        })
+      }
+    }
     if (entry.rating !== null) userRatings.push(entry.rating)
 
     const tmdb = entry.tmdb
     if (!tmdb) continue
 
     if (tmdb.runtime) totalMinutes += tmdb.runtime
-    genres.push(...tmdb.genres)
-    directors.push(...tmdb.directors)
-    cast.push(...tmdb.cast)
+    for (const genre of tmdb.genres) {
+      recordStat(genreStats, genre, entry.rating)
+    }
+    for (const director of tmdb.directors) {
+      recordStat(
+        directorStats,
+        director.name,
+        entry.rating,
+        director.profilePath,
+      )
+    }
+    for (const actor of tmdb.cast) {
+      recordStat(castStats, actor.name, entry.rating, actor.profilePath)
+    }
 
     const year = tmdb.releaseYear ?? entry.year
     if (year) {
-      decades.push(`${Math.floor(year / 10) * 10}s`)
+      recordStat(decadeStats, `${Math.floor(year / 10) * 10}s`, entry.rating)
     }
 
     if (tmdb.voteAverage !== null && tmdb.voteAverage > 0) {
@@ -119,6 +240,13 @@ export const buildWrapped = (
     .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
     .slice(0, 3)
 
+  const decadeItems = toRankedItems(decadeStats)
+  const topDecade = sortByCountThenRating(decadeItems, 1)[0] ?? null
+
+  const topRewatches = [...rewatchMap.values()]
+    .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title))
+    .slice(0, 5)
+
   return {
     username,
     count: entries.length,
@@ -128,10 +256,18 @@ export const buildWrapped = (
     totalMinutes,
     averageRating: avg(userRatings),
     averageTmdbRating: avg(tmdbRatings),
-    topGenres: countTop(genres, 5),
-    topDirectors: countTop(directors, 5),
-    topCast: countTop(cast, 5),
-    decades: countTop(decades, 10).sort((a, b) => a.name.localeCompare(b.name)),
+    topGenres: sortByCountThenRating(toRankedItems(genreStats), 5),
+    mostLovedGenre: pickByRating(genreStats, 'highest'),
+    mostDislikedGenre: pickByRating(genreStats, 'lowest'),
+    topDirectors: sortByCountThenRating(toRankedItems(directorStats, true), 5),
+    mostLovedDirector: pickByRating(directorStats, 'highest', true),
+    mostDislikedDirector: pickByRating(directorStats, 'lowest', true),
+    topCast: sortByCountThenRating(toRankedItems(castStats, true), 5),
+    topDecade,
+    decades: sortByCountThenRating(decadeItems, 10).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    ),
     hotTakes,
+    topRewatches,
   }
 }

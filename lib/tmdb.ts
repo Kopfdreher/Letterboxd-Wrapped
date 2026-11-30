@@ -1,6 +1,11 @@
 import PQueue from 'p-queue'
 import type { LetterboxdEntry, MediaType } from '@/lib/letterboxd'
 
+export interface TmdbPerson {
+  name: string
+  profilePath: string | null
+}
+
 export interface TmdbMedia {
   key: string
   tmdbId: string
@@ -8,8 +13,8 @@ export interface TmdbMedia {
   runtime: number | null
   releaseYear: number | null
   genres: string[]
-  directors: string[]
-  cast: string[]
+  directors: TmdbPerson[]
+  cast: TmdbPerson[]
   countries: string[]
   posterPath: string | null
   voteAverage: number | null
@@ -61,12 +66,20 @@ const fetchOneMedia = async (
   const dateStr: string =
     mediaType === 'tv' ? data.first_air_date : data.release_date
 
-  const directors: string[] =
+  const directors: TmdbPerson[] =
     mediaType === 'tv' && Array.isArray(data.created_by)
-      ? data.created_by.map((c: { name: string }) => c.name)
+      ? data.created_by.map(
+          (c: { name: string; profile_path?: string | null }) => ({
+            name: c.name,
+            profilePath: c.profile_path ?? null,
+          }),
+        )
       : (data.credits?.crew ?? [])
           .filter((c: { job: string }) => c.job === 'Director')
-          .map((c: { name: string }) => c.name)
+          .map((c: { name: string; profile_path?: string | null }) => ({
+            name: c.name,
+            profilePath: c.profile_path ?? null,
+          }))
 
   const runtime: number | null =
     mediaType === 'tv'
@@ -83,7 +96,10 @@ const fetchOneMedia = async (
     directors,
     cast: (data.credits?.cast ?? [])
       .slice(0, 5)
-      .map((c: { name: string }) => c.name),
+      .map((c: { name: string; profile_path?: string | null }) => ({
+        name: c.name,
+        profilePath: c.profile_path ?? null,
+      })),
     countries: (data.production_countries ?? []).map(
       (c: { name: string }) => c.name,
     ),
