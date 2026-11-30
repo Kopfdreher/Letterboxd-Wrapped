@@ -17,7 +17,11 @@ export const metadata: Metadata = {
   description: 'Analyze your most recent Letterboxd diary logs with TMDB data.',
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
     <html
       lang="en"
