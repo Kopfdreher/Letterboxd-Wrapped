@@ -8,17 +8,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Project Overview: Letterboxd Wrapped (Stateless MVP)
+## Project Overview: Letterboxd Wrapped (Stateless)
 
 ### Stack & Constraints
 
-- **Framework:** Next.js (App Router, TypeScript) + Tailwind CSS.
-- **Dependencies:** Keep external packages to **only 2** on top of Next.js + Tailwind:
+- **Framework:** Next.js 16 (App Router, TypeScript, React 19 + React Compiler) + Tailwind CSS v4.
+- **Package Manager & Tooling:** `pnpm`, `oxlint` (`pnpm lint`), `oxfmt` (`pnpm format` / `pnpm format:check`), `tsc --noEmit` (`pnpm typecheck`).
+- **Dependencies:**
   - `fast-xml-parser` — parses Letterboxd RSS XML while preserving `letterboxd:*` and `tmdb:*` tags.
   - `p-queue` — throttles TMDB requests (`concurrency: 10`, `intervalCap: 20`, `interval: 1000`).
+  - `motion` — animations and transitions.
+  - `lucide-react` — icons.
+  - `html-to-image` — exports `ShareCard` as an image.
 - **Native-only patterns:**
   - Use native `fetch` + `AbortSignal.timeout(5000)` + a small retry helper for HTTP `429`/`5xx` (no `axios` or `p-retry`).
-  - Use pure Tailwind CSS for charts, bars, grids, and transitions (no `recharts` or `motion`).
   - Use React `useState` for the fetched Wrapped JSON so switching between **2026** and **Last 50** tabs triggers zero extra API calls.
 - **Stateless:** No database or cache; one Route Handler handles the entire pipeline per request.
 
@@ -27,12 +30,27 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ```text
 letterboxd-wrapped/
 ├── app/
-│   ├── page.tsx                         # Username input, loading state, 2026 / Last-50 views, Demo Profile, TMDB attribution
+│   ├── page.tsx                         # Home page with username search & Demo Profile
+│   ├── [username]/page.tsx              # Direct shareable route for a user's Wrapped
 │   └── api/wrapped/[username]/route.ts  # Orchestrator (export const maxDuration = 30)
+├── components/
+│   ├── WrappedApp.tsx                   # Client state, 2026 / Last-50 tab switching, data fetching
+│   ├── WrappedView.tsx                  # Main Wrapped layout & sections
+│   ├── SearchForm.tsx                   # Username input & Demo Profile trigger
+│   ├── StatsGrid.tsx                    # Summary stats cards
+│   ├── BarList.tsx                      # Horizontal bar charts (genres, decades, directors, etc.)
+│   ├── HotTakesGrid.tsx                 # Rating vs. TMDB average hot takes
+│   ├── ShareCard.tsx                    # Exportable summary card (html-to-image)
+│   └── story/                           # Interactive 9:16 Wrapped story viewer & slides
+│       ├── WrappedStoryShell.tsx        # Story player, progress bars, pause/resume, PNG share icon
+│       └── slides/                      # Story slides (Intro, Genres, Verdicts, Podiums, CriticScore, HotTakes, Summary)
 └── lib/
     ├── letterboxd.ts                    # Fetch RSS (cache: "no-store"), drop letterboxd-list-* GUIDs, extract up to 50 movie logs
     ├── tmdb.ts                          # Deduplicate tmdbIds, p-queue + retry fetch, strip to needed fields
-    └── analytics.ts                     # Pure functions computing 2026 (from last 50) & Last-50 stats
+    ├── analytics.ts                     # Pure functions computing 2026 (from last 50) & Last-50 stats
+    ├── toStoryUsers.ts                  # Maps WrappedBundle into story decks & slide sequence
+    ├── shareSlide.ts                    # Exports current story slide as PNG (html-to-image)
+    └── format.ts                        # Formatting helpers
 ```
 
 ### Environment Variables

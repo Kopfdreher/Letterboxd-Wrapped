@@ -97,11 +97,9 @@ export function ShareCard({
                   >
                     {take.posterUrl ? (
                       <>
-                        {/* oxlint-disable-next-line next/no-img-element */}
                         <img
                           src={take.posterUrl}
                           alt={take.title}
-                          crossOrigin="anonymous"
                           className="h-28 w-full object-cover"
                         />
                       </>

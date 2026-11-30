@@ -18,12 +18,14 @@ export interface HotTake {
   tmdbRating: number
   diff: number
   posterUrl: string | null
+  backdropUrl: string | null
 }
 
 export interface RewatchItem {
   title: string
   count: number
   posterUrl: string | null
+  backdropUrl: string | null
 }
 
 export interface WrappedData {
@@ -46,13 +48,18 @@ export interface WrappedData {
   decades: RankedItem[]
   hotTakes: HotTake[]
   topRewatches: RewatchItem[]
+  backdrops: string[]
 }
 
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w500'
+const TMDB_BACKDROP_BASE = 'https://image.tmdb.org/t/p/w780'
 const TMDB_PROFILE_BASE = 'https://image.tmdb.org/t/p/w185'
 
 const toPosterUrl = (path: string | null | undefined) =>
   path ? `${TMDB_IMAGE_BASE}${path}` : null
+
+const toBackdropUrl = (path: string | null | undefined) =>
+  path ? `${TMDB_BACKDROP_BASE}${path}` : null
 
 const toProfileUrl = (path: string | null | undefined) =>
   path ? `${TMDB_PROFILE_BASE}${path}` : null
@@ -165,6 +172,7 @@ export const buildWrapped = (
   const decadeStats = new Map<string, StatBucket>()
   const hotTakeMap = new Map<string, HotTake>()
   const rewatchMap = new Map<string, RewatchItem>()
+  const backdropSet = new Set<string>()
 
   for (const entry of entries) {
     if (entry.mediaType === 'tv') tvCount++
@@ -181,6 +189,7 @@ export const buildWrapped = (
           title: entry.title,
           count: 1,
           posterUrl: toPosterUrl(entry.tmdb?.posterPath),
+          backdropUrl: toBackdropUrl(entry.tmdb?.backdropPath),
         })
       }
     }
@@ -188,6 +197,11 @@ export const buildWrapped = (
 
     const tmdb = entry.tmdb
     if (!tmdb) continue
+
+    const backdropUrl = toBackdropUrl(tmdb.backdropPath)
+    if (backdropUrl && backdropSet.size < 6) {
+      backdropSet.add(backdropUrl)
+    }
 
     if (tmdb.runtime) totalMinutes += tmdb.runtime
     for (const genre of tmdb.genres) {
@@ -225,6 +239,7 @@ export const buildWrapped = (
             tmdbRating: scaledTmdb,
             diff,
             posterUrl: toPosterUrl(tmdb.posterPath),
+            backdropUrl: toBackdropUrl(tmdb.backdropPath),
           })
         }
       }
@@ -269,5 +284,6 @@ export const buildWrapped = (
     ),
     hotTakes,
     topRewatches,
+    backdrops: [...backdropSet],
   }
 }

@@ -17,6 +17,7 @@ export interface TmdbMedia {
   cast: TmdbPerson[]
   countries: string[]
   posterPath: string | null
+  backdropPath: string | null
   voteAverage: number | null
   popularity: number | null
 }
@@ -104,6 +105,7 @@ const fetchOneMedia = async (
       (c: { name: string }) => c.name,
     ),
     posterPath: data.poster_path ?? null,
+    backdropPath: data.backdrop_path ?? null,
     voteAverage:
       typeof data.vote_average === 'number' ? data.vote_average : null,
     popularity: typeof data.popularity === 'number' ? data.popularity : null,

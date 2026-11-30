@@ -1,0 +1,116 @@
+'use client'
+
+import { Scale } from 'lucide-react'
+import type { StorySlideProps } from './IntroSlide'
+
+function getCriticVerdict(diff: number | null) {
+  if (diff === null) {
+    return {
+      label: 'Mystery Critic',
+      badgeClass: 'bg-zinc-800 text-zinc-300',
+      joke: 'You kept your star ratings close to the vest — not even TMDB knows what you really think.',
+    }
+  }
+  if (diff <= -0.5) {
+    return {
+      label: 'Ruthless Critic',
+      badgeClass: 'bg-rose-500/15 text-rose-400',
+      joke: 'Tough crowd! You hand out 5 stars like they cost you rent.',
+    }
+  }
+  if (diff < -0.1) {
+    return {
+      label: 'Slightly Critical',
+      badgeClass: 'bg-amber-500/15 text-amber-400',
+      joke: 'Harder to please than the average viewer — nobody gets a free pass from you.',
+    }
+  }
+  if (diff >= 0.5) {
+    return {
+      label: 'Pure Cinephile Optimist',
+      badgeClass: 'bg-emerald-500/15 text-emerald-400',
+      joke: 'You love cinema so much you’d probably give a blank screen 4 stars if the projectionist was nice.',
+    }
+  }
+  if (diff > 0.1) {
+    return {
+      label: 'Generous Viewer',
+      badgeClass: 'bg-emerald-500/15 text-emerald-400',
+      joke: 'You’re nicer than the internet — honestly, movies need more fans like you.',
+    }
+  }
+  return {
+    label: 'Dead-On Consensus',
+    badgeClass: 'bg-sky-500/15 text-sky-400',
+    joke: 'You and the TMDB hive mind share one brain cell. Perfectly balanced.',
+  }
+}
+
+export function CriticScoreSlide({ data, label }: StorySlideProps) {
+  const userAvg = data.averageRating
+  const tmdbAvg = data.averageTmdbRating
+  const diff =
+    userAvg !== null && tmdbAvg !== null
+      ? Math.round((userAvg - tmdbAvg) * 10) / 10
+      : null
+
+  const verdict = getCriticVerdict(diff)
+  const diffLabel =
+    diff === null
+      ? '—'
+      : diff > 0
+        ? `+${diff.toFixed(1)}★ vs TMDB`
+        : `${diff.toFixed(1)}★ vs TMDB`
+
+  return (
+    <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
+      <div className="space-y-1">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+          {label} · Critic Meter
+        </p>
+        <h2 className="text-2xl font-bold text-white">How Critical Are You?</h2>
+      </div>
+
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+            <p className="text-[11px] uppercase tracking-wider text-zinc-400">
+              Your Avg
+            </p>
+            <p className="mt-1 text-3xl font-bold text-white">
+              {userAvg !== null ? `${userAvg.toFixed(1)}★` : '—'}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+            <p className="text-[11px] uppercase tracking-wider text-zinc-400">
+              TMDB Avg
+            </p>
+            <p className="mt-1 text-3xl font-bold text-zinc-300">
+              {tmdbAvg !== null ? `${tmdbAvg.toFixed(1)}★` : '—'}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-2.5 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${verdict.badgeClass}`}
+            >
+              <Scale className="h-3.5 w-3.5" />
+              {verdict.label}
+            </span>
+            <span className="text-xs font-semibold text-zinc-300">
+              {diffLabel}
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-zinc-200">
+            {verdict.joke}
+          </p>
+        </div>
+      </div>
+
+      <p className="text-xs text-zinc-500">@{data.username}</p>
+    </div>
+  )
+}

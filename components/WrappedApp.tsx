@@ -51,12 +51,12 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
     e.preventDefault()
     const clean = username.trim()
     if (!clean) return
-    router.push(`/${encodeURIComponent(clean)}`)
+    router.push(`/u/${encodeURIComponent(clean)}`)
   }
 
   const handleDemo = () => {
     setUsername('sergeballiet')
-    router.push('/sergeballiet')
+    router.push('/u/sergeballiet')
   }
 
   return (

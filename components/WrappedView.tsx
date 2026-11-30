@@ -176,11 +176,13 @@ export function WrappedView({
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     {item.posterUrl ? (
-                      <img
-                        src={item.posterUrl}
-                        alt={item.title}
-                        className="h-7 w-5 shrink-0 rounded object-cover ring-1 ring-zinc-700"
-                      />
+                      <>
+                        <img
+                          src={item.posterUrl}
+                          alt={item.title}
+                          className="h-7 w-5 shrink-0 rounded object-cover ring-1 ring-zinc-700"
+                        />
+                      </>
                     ) : (
                       <span className="h-7 w-5 shrink-0 rounded bg-zinc-800 ring-1 ring-zinc-700" />
                     )}
@@ -267,11 +269,13 @@ export function WrappedView({
                   className={`flex min-w-0 items-center gap-2 font-medium ${tone}`}
                 >
                   {item?.profileUrl && (
-                    <img
-                      src={item.profileUrl}
-                      alt={item.name}
-                      className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
-                    />
+                    <>
+                      <img
+                        src={item.profileUrl}
+                        alt={item.name}
+                        className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
+                      />
+                    </>
                   )}
                   <span className="truncate">
                     {item ? `${item.name}${suffix}` : '—'}

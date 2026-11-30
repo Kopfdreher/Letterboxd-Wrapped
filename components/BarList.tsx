@@ -27,11 +27,13 @@ export function BarList({
                 <div className="flex min-w-0 items-center gap-2.5">
                   {showAvatars &&
                     (item.profileUrl ? (
-                      <img
-                        src={item.profileUrl}
-                        alt={item.name}
-                        className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
-                      />
+                      <>
+                        <img
+                          src={item.profileUrl}
+                          alt={item.name}
+                          className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-zinc-700"
+                        />
+                      </>
                     ) : (
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xs font-semibold text-zinc-400 ring-1 ring-zinc-700">
                         {item.name.charAt(0).toUpperCase()}
