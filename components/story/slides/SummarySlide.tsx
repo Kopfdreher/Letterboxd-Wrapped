@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { Clapperboard, Flame, Heart, Share2, User } from 'lucide-react'
 import { shareSlide } from '@/lib/shareSlide'
+import { getCriticVerdict } from './CriticScoreSlide'
 import type { StorySlideProps } from './IntroSlide'
 
 const GENRE_SENTENCES: Record<string, string> = {
@@ -42,6 +43,11 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
   const topActor = data.topCast[0]
   const lovedGenre = data.mostLovedGenre ?? data.topGenres[0]
   const genreSentence = getGenreSentence(lovedGenre?.name)
+  const ratingDiff =
+    data.averageRating !== null && data.averageTmdbRating !== null
+      ? Math.round((data.averageRating - data.averageTmdbRating) * 10) / 10
+      : null
+  const criticVerdict = getCriticVerdict(ratingDiff, data.averageRatingDrift)
 
   const handleShare = async (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -70,6 +76,9 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
         <h2 className="truncate text-2xl font-bold text-white">
           @{data.username}
         </h2>
+        <p className="text-xs leading-relaxed text-zinc-300">
+          {criticVerdict.joke}
+        </p>
       </div>
 
       <div className="space-y-2.5">

@@ -3,12 +3,57 @@
 import { Scale } from 'lucide-react'
 import type { StorySlideProps } from './IntroSlide'
 
-function getCriticVerdict(diff: number | null) {
+export function getCriticVerdict(diff: number | null, drift: number | null) {
   if (diff === null) {
     return {
       label: 'Mystery Critic',
       badgeClass: 'bg-zinc-800 text-zinc-300',
       joke: 'You kept your star ratings close to the vest — not even TMDB knows what you really think.',
+    }
+  }
+
+  const highDrift = drift !== null && drift >= 0.6
+
+  if (highDrift) {
+    if (Math.abs(diff) <= 0.15) {
+      if (drift >= 0.9) {
+        return {
+          label: 'Chaotic Neutral',
+          badgeClass: 'bg-violet-500/15 text-violet-400',
+          joke: 'Your average matches TMDB, but film by film you’re a total wildcard—your hot takes cancel each other out.',
+        }
+      }
+      return {
+        label: 'Wildcard Critic',
+        badgeClass: 'bg-violet-500/15 text-violet-400',
+        joke: 'Same average as TMDB on paper, but you rarely agree on the actual movies.',
+      }
+    }
+    if (diff <= -0.5) {
+      return {
+        label: 'Ruthless Contrarian',
+        badgeClass: 'bg-rose-500/15 text-rose-400',
+        joke: 'Tough crowd with a mind of your own—you’re harsher than TMDB and unpredictable.',
+      }
+    }
+    if (diff < -0.15) {
+      return {
+        label: 'Selective Skeptic',
+        badgeClass: 'bg-amber-500/15 text-amber-400',
+        joke: 'Slightly tougher than average, and you definitely don’t follow the crowd.',
+      }
+    }
+    if (diff >= 0.5) {
+      return {
+        label: 'Unpredictable Optimist',
+        badgeClass: 'bg-emerald-500/15 text-emerald-400',
+        joke: 'You hand out love generously, just not always to the movies TMDB expects.',
+      }
+    }
+    return {
+      label: 'Independent Optimist',
+      badgeClass: 'bg-emerald-500/15 text-emerald-400',
+      joke: 'A bit warmer than TMDB overall, with plenty of rogue picks along the way.',
     }
   }
   if (diff <= -0.5) {
@@ -49,12 +94,13 @@ function getCriticVerdict(diff: number | null) {
 export function CriticScoreSlide({ data, label }: StorySlideProps) {
   const userAvg = data.averageRating
   const tmdbAvg = data.averageTmdbRating
+  const drift = data.averageRatingDrift
   const diff =
     userAvg !== null && tmdbAvg !== null
       ? Math.round((userAvg - tmdbAvg) * 10) / 10
       : null
 
-  const verdict = getCriticVerdict(diff)
+  const verdict = getCriticVerdict(diff, drift)
   const diffLabel =
     diff === null
       ? '—'

@@ -38,6 +38,7 @@ export interface WrappedData {
   totalMinutes: number
   averageRating: number | null
   averageTmdbRating: number | null
+  averageRatingDrift: number | null
   topGenres: RankedItem[]
   mostLovedGenre: RankedItem | null
   mostDislikedGenre: RankedItem | null
@@ -167,6 +168,7 @@ export const buildWrapped = (
 
   const userRatings: number[] = []
   const tmdbRatings: number[] = []
+  const ratingDrifts: number[] = []
   const genreStats = new Map<string, StatBucket>()
   const directorStats = new Map<string, StatBucket>()
   const castStats = new Map<string, StatBucket>()
@@ -231,6 +233,7 @@ export const buildWrapped = (
 
       if (entry.rating !== null) {
         const diff = round1(entry.rating - scaledTmdb)
+        ratingDrifts.push(Math.abs(diff))
         const existing = hotTakeMap.get(tmdb.key)
 
         if (!existing || Math.abs(diff) > Math.abs(existing.diff)) {
@@ -273,6 +276,7 @@ export const buildWrapped = (
     totalMinutes,
     averageRating: avg(userRatings),
     averageTmdbRating: avg(tmdbRatings),
+    averageRatingDrift: avg(ratingDrifts),
     topGenres: sortByCountThenRating(toRankedItems(genreStats), 5),
     mostLovedGenre: pickByRating(genreStats, 'highest'),
     mostDislikedGenre: pickByRating(genreStats, 'lowest'),
