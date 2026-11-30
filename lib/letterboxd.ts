@@ -12,11 +12,13 @@ export interface LetterboxdEntry {
   rating: number | null
   rewatch: boolean
   link: string
+  review: string | null
 }
 
 interface RawRssItem {
   guid?: string
   link?: string
+  description?: string
   'tmdb:movieId'?: number | string
   'tmdb:tvId'?: number | string
   'letterboxd:filmTitle'?: string
@@ -30,6 +32,36 @@ const parser = new XMLParser({
   ignoreAttributes: true,
   isArray: (tagName) => tagName === 'item',
 })
+
+const extractReview = (guid: string, description?: string): string | null => {
+  if (!guid.startsWith('letterboxd-review-') || !description) return null
+  const text = description
+    .replace(/<p>\s*<img[^>]*>\s*<\/p>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/p>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text.length > 0 ? text : null
+}
+
+const decodeHtmlEntities = (str: string): string =>
+  str
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
 
 export const fetchLetterboxdRss = async (
   username: string,
@@ -66,7 +98,9 @@ export const fetchLetterboxdRss = async (
         guid: String(item.guid),
         tmdbId: String(isTv ? item['tmdb:tvId'] : item['tmdb:movieId']),
         mediaType: isTv ? 'tv' : 'movie',
-        title: String(item['letterboxd:filmTitle'] ?? 'Unknown Title'),
+        title: decodeHtmlEntities(
+          String(item['letterboxd:filmTitle'] ?? 'Unknown Title'),
+        ),
         year: item['letterboxd:filmYear']
           ? Number(item['letterboxd:filmYear'])
           : null,
@@ -77,6 +111,7 @@ export const fetchLetterboxdRss = async (
             : null,
         rewatch: item['letterboxd:rewatch'] === 'Yes',
         link: String(item.link ?? ''),
+        review: extractReview(String(item.guid ?? ''), item.description),
       }
     })
 }

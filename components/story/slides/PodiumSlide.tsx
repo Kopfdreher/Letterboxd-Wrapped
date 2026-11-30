@@ -144,7 +144,7 @@ export function TopDirectorsSlide({ data, label }: StorySlideProps) {
 
   return (
     <PodiumLayout
-      eyebrow={`${label} · Most Watched Directors`}
+      eyebrow={`${label} · Most Watched Actors`}
       title="Most Watched Directors"
       items={items}
       username={data.username}
@@ -166,7 +166,7 @@ export function TopDecadesSlide({ data, label }: StorySlideProps) {
 
   return (
     <PodiumLayout
-      eyebrow={`${label} · Most Watched Decade`}
+      eyebrow={`${label} · Most Watched Actors`}
       title="Your Favorite Eras"
       items={items}
       username={data.username}

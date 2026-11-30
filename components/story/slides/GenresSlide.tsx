@@ -1,13 +1,12 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { getGifForStat } from '@/lib/mediaMap'
+import { Film } from 'lucide-react'
 import type { StorySlideProps } from './IntroSlide'
 
 export function GenresSlide({ data, label }: StorySlideProps) {
   const topGenres = data.topGenres.slice(0, 5)
   const maxCount = topGenres[0]?.count ?? 1
-  const gifSrc = getGifForStat(data)
 
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
@@ -56,11 +55,9 @@ export function GenresSlide({ data, label }: StorySlideProps) {
       </div>
 
       <div className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-3">
-        <img
-          src={gifSrc}
-          alt="Genre reaction"
-          className="h-12 w-12 shrink-0 rounded-xl bg-zinc-800 object-cover"
-        />
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-emerald-400">
+          <Film className="h-5 w-5" />
+        </div>
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-wider text-zinc-400">
             Top Vibe

@@ -70,7 +70,6 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
         <h2 className="truncate text-2xl font-bold text-white">
           @{data.username}
         </h2>
-        <p className="text-xs leading-relaxed text-zinc-400">{genreSentence}</p>
       </div>
 
       <div className="space-y-2.5">
@@ -80,13 +79,29 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
             #1 Hot Take
           </div>
           {topHotTake ? (
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <p className="truncate text-sm font-bold text-white">
-                {topHotTake.title}
-              </p>
-              <span className="shrink-0 text-xs font-medium text-emerald-400">
-                {topHotTake.userRating}★ vs {topHotTake.tmdbRating.toFixed(1)}
-              </span>
+            <div className="mt-1.5 flex items-center gap-3">
+              {topHotTake.posterUrl && (
+                <img
+                  src={topHotTake.posterUrl}
+                  alt={topHotTake.title}
+                  className="h-12 w-8 shrink-0 rounded-md bg-zinc-800 object-cover"
+                />
+              )}
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="truncate text-sm font-bold text-white">
+                    {topHotTake.title}
+                  </p>
+                  <span className="shrink-0 text-xs font-medium text-emerald-400">
+                    {topHotTake.userRating}★
+                  </span>
+                </div>
+                {topHotTake.review && (
+                  <p className="line-clamp-6 text-[11px] italic leading-snug text-zinc-300">
+                    &ldquo;{topHotTake.review}&rdquo;
+                  </p>
+                )}
+              </div>
             </div>
           ) : (
             <p className="mt-1 text-sm text-zinc-500">—</p>
@@ -99,15 +114,24 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
             Most Liked Director
           </div>
           {topDirector ? (
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <p className="truncate text-sm font-bold text-white">
-                {topDirector.name}
-              </p>
-              <span className="shrink-0 text-xs text-zinc-400">
-                {topDirector.averageRating
-                  ? `${topDirector.averageRating}★ avg`
-                  : `${topDirector.count} films`}
-              </span>
+            <div className="mt-1.5 flex items-center gap-3">
+              {topDirector.profileUrl && (
+                <img
+                  src={topDirector.profileUrl}
+                  alt={topDirector.name}
+                  className="h-10 w-10 shrink-0 rounded-full bg-zinc-800 object-cover"
+                />
+              )}
+              <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
+                <p className="truncate text-sm font-bold text-white">
+                  {topDirector.name}
+                </p>
+                <span className="shrink-0 text-xs text-zinc-400">
+                  {topDirector.averageRating
+                    ? `${topDirector.averageRating}★ avg`
+                    : `${topDirector.count} films`}
+                </span>
+              </div>
             </div>
           ) : (
             <p className="mt-1 text-sm text-zinc-500">—</p>
@@ -120,13 +144,22 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
             Most Watched Actor
           </div>
           {topActor ? (
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <p className="truncate text-sm font-bold text-white">
-                {topActor.name}
-              </p>
-              <span className="shrink-0 text-xs text-zinc-400">
-                {topActor.count} {topActor.count === 1 ? 'film' : 'films'}
-              </span>
+            <div className="mt-1.5 flex items-center gap-3">
+              {topActor.profileUrl && (
+                <img
+                  src={topActor.profileUrl}
+                  alt={topActor.name}
+                  className="h-10 w-10 shrink-0 rounded-full bg-zinc-800 object-cover"
+                />
+              )}
+              <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
+                <p className="truncate text-sm font-bold text-white">
+                  {topActor.name}
+                </p>
+                <span className="shrink-0 text-xs text-zinc-400">
+                  {topActor.count} {topActor.count === 1 ? 'film' : 'films'}
+                </span>
+              </div>
             </div>
           ) : (
             <p className="mt-1 text-sm text-zinc-500">—</p>
@@ -139,15 +172,20 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
             Most Loved Genre
           </div>
           {lovedGenre ? (
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <p className="truncate text-sm font-bold text-white">
-                {lovedGenre.name}
+            <div className="mt-1 space-y-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="truncate text-sm font-bold text-white">
+                  {lovedGenre.name}
+                </p>
+                <span className="shrink-0 text-xs text-zinc-400">
+                  {lovedGenre.averageRating
+                    ? `${lovedGenre.averageRating}★ avg`
+                    : `${lovedGenre.count} films`}
+                </span>
+              </div>
+              <p className="text-[11px] leading-snug text-zinc-400">
+                {genreSentence}
               </p>
-              <span className="shrink-0 text-xs text-zinc-400">
-                {lovedGenre.averageRating
-                  ? `${lovedGenre.averageRating}★ avg`
-                  : `${lovedGenre.count} films`}
-              </span>
             </div>
           ) : (
             <p className="mt-1 text-sm text-zinc-500">—</p>

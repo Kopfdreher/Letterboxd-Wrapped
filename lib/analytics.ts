@@ -19,6 +19,7 @@ export interface HotTake {
   diff: number
   posterUrl: string | null
   backdropUrl: string | null
+  review: string | null
 }
 
 export interface RewatchItem {
@@ -240,6 +241,7 @@ export const buildWrapped = (
             diff,
             posterUrl: toPosterUrl(tmdb.posterPath),
             backdropUrl: toBackdropUrl(tmdb.backdropPath),
+            review: entry.review,
           })
         }
       }

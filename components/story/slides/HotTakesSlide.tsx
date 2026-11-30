@@ -48,6 +48,11 @@ export function HotTakesSlide({ data, label }: StorySlideProps) {
                   <p className="mt-0.5 text-xs text-zinc-400">
                     You: {take.userRating}★ · TMDB: {take.tmdbRating}★
                   </p>
+                  {take.review && (
+                    <p className="mt-1 line-clamp-8 text-[11px] italic leading-snug text-zinc-300">
+                      &ldquo;{take.review}&rdquo;
+                    </p>
+                  )}
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${

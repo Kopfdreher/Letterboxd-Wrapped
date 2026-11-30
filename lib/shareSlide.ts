@@ -5,7 +5,6 @@ interface ShareSlideOptions {
   element: HTMLElement | null
   filename: string
   title: string
-  url?: string
   controls: Pick<StoryItemControls, 'pause' | 'resume'>
 }
 
@@ -16,7 +15,6 @@ export async function shareSlide({
   element,
   filename,
   title,
-  url,
   controls,
 }: ShareSlideOptions): Promise<void> {
   if (!element) return
@@ -43,7 +41,6 @@ export async function shareSlide({
     if (!blob) return
 
     const file = new File([blob], filename, { type: 'image/png' })
-    const shareUrl = url ?? window.location.href
 
     if (
       typeof navigator !== 'undefined' &&
@@ -54,7 +51,6 @@ export async function shareSlide({
         await navigator.share({
           files: [file],
           title,
-          url: shareUrl,
         })
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') {

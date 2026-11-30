@@ -5,7 +5,7 @@ import { Calendar } from 'lucide-react'
 import type { StorySlideProps } from './IntroSlide'
 
 export function DecadesSlide({ data, label }: StorySlideProps) {
-  const topDecades = data.decades.slice(0, 5)
+  const topDecades = data.decades
   const maxCount = Math.max(...topDecades.map((d) => d.count), 1)
   const topEra = data.topDecade?.name ?? topDecades[0]?.name ?? 'Timeless'
 

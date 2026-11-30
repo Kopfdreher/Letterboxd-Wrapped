@@ -11,10 +11,7 @@ import {
   IntroSlide,
   type StoryItemControls,
 } from '@/components/story/slides/IntroSlide'
-import {
-  TopActorsSlide,
-  TopDirectorsSlide,
-} from '@/components/story/slides/PodiumSlide'
+import { TopActorsSlide } from '@/components/story/slides/PodiumSlide'
 import { SummarySlide } from '@/components/story/slides/SummarySlide'
 import type { WrappedData } from '@/lib/analytics'
 
@@ -85,11 +82,6 @@ function makeDeckStories(
       component: bind(TopActorsSlide),
     },
     {
-      id: `${deckId}-top-directors`,
-      duration: 6000,
-      component: bind(TopDirectorsSlide),
-    },
-    {
       id: `${deckId}-critic-score`,
       duration: 6000,
       component: bind(CriticScoreSlide),
@@ -130,9 +122,9 @@ export function toStoryUsers(bundle: WrappedBundle): StoryDeck[] {
   return [
     {
       id: '2026',
-      username: '2026 (from last 50)',
+      username: 'Last 50',
       avatarUrl: avatar,
-      stories: makeDeckStories(year2026, '2026', '2026'),
+      stories: makeDeckStories(year2026, '2026', 'Last 50'),
     },
     {
       id: 'last50',

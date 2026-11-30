@@ -173,14 +173,8 @@ export function WrappedStoryShell({ bundle }: WrappedStoryShellProps) {
         {/* Top controls bar */}
         <div
           data-share-ignore="true"
-          className="absolute inset-x-3 top-6 z-30 flex items-center justify-between gap-2"
+          className="absolute inset-x-3 top-6 z-30 flex items-center justify-end gap-2"
         >
-          <div className="flex items-center gap-1.5 rounded-full bg-zinc-950/70 px-2.5 py-1 text-xs font-medium text-zinc-200 backdrop-blur-md">
-            <span className="truncate max-w-[120px]">@{username}</span>
-            <span className="text-zinc-500">•</span>
-            <span className="text-emerald-400">{activeDeck.username}</span>
-          </div>
-
           <div className="flex items-center gap-1.5">
             <button
               type="button"
