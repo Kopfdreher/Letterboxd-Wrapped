@@ -6,7 +6,6 @@ interface SearchFormProps {
   loading: boolean
   onChange: (value: string) => void
   onSubmit: (e: FormEvent) => void
-  onDemo: () => void
 }
 
 export function SearchForm({
@@ -14,7 +13,6 @@ export function SearchForm({
   loading,
   onChange,
   onSubmit,
-  onDemo,
 }: SearchFormProps) {
   return (
     <div className="space-y-3">
@@ -44,17 +42,6 @@ export function SearchForm({
           {loading ? 'Loading...' : 'Generate'}
         </button>
       </form>
-
-      <div className="text-center">
-        <button
-          type="button"
-          onClick={onDemo}
-          disabled={loading}
-          className="text-sm text-zinc-400 underline underline-offset-4 hover:text-emerald-400"
-        >
-          Try demo profile (sergeballiet)
-        </button>
-      </div>
     </div>
   )
 }

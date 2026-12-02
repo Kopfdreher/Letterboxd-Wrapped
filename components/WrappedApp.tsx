@@ -54,11 +54,6 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
     router.push(`/${encodeURIComponent(clean)}`)
   }
 
-  const handleDemo = () => {
-    setUsername('sergeballiet')
-    router.push('/sergeballiet')
-  }
-
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-12 text-zinc-100">
       <div className="mx-auto max-w-4xl space-y-10">
@@ -77,7 +72,6 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
           loading={loading}
           onChange={setUsername}
           onSubmit={handleSubmit}
-          onDemo={handleDemo}
         />
 
         {loading ? (
