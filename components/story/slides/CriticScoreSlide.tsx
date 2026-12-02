@@ -8,7 +8,7 @@ export function getCriticVerdict(diff: number | null, drift: number | null) {
     return {
       label: 'Mystery Critic',
       badgeClass: 'bg-zinc-800 text-zinc-300',
-      joke: 'You kept your star ratings close to the vest — not even TMDB knows what you really think.',
+      joke: 'You kept your star ratings close to the vest — not even others know what you really think.',
     }
   }
 
@@ -20,20 +20,20 @@ export function getCriticVerdict(diff: number | null, drift: number | null) {
         return {
           label: 'Chaotic Neutral',
           badgeClass: 'bg-violet-500/15 text-violet-400',
-          joke: 'Your average matches TMDB, but film by film you’re a total wildcard—your hot takes cancel each other out.',
+          joke: 'Your average matches others, but watch by watch you’re a total wildcard—your hot takes cancel each other out.',
         }
       }
       return {
         label: 'Wildcard Critic',
         badgeClass: 'bg-violet-500/15 text-violet-400',
-        joke: 'Same average as TMDB on paper, but you rarely agree on the actual movies.',
+        joke: 'Same average as others on paper, but you rarely agree on the actual picks.',
       }
     }
     if (diff <= -0.5) {
       return {
         label: 'Ruthless Contrarian',
         badgeClass: 'bg-rose-500/15 text-rose-400',
-        joke: 'Tough crowd with a mind of your own—you’re harsher than TMDB and unpredictable.',
+        joke: 'Tough crowd with a mind of your own—you’re harsher than others and unpredictable.',
       }
     }
     if (diff < -0.15) {
@@ -47,13 +47,13 @@ export function getCriticVerdict(diff: number | null, drift: number | null) {
       return {
         label: 'Unpredictable Optimist',
         badgeClass: 'bg-emerald-500/15 text-emerald-400',
-        joke: 'You hand out love generously, just not always to the movies TMDB expects.',
+        joke: 'You hand out love generously, just not always to the picks others expect.',
       }
     }
     return {
       label: 'Independent Optimist',
       badgeClass: 'bg-emerald-500/15 text-emerald-400',
-      joke: 'A bit warmer than TMDB overall, with plenty of rogue picks along the way.',
+      joke: 'A bit warmer than others overall, with plenty of rogue picks along the way.',
     }
   }
   if (diff <= -0.5) {
@@ -87,7 +87,7 @@ export function getCriticVerdict(diff: number | null, drift: number | null) {
   return {
     label: 'Dead-On Consensus',
     badgeClass: 'bg-sky-500/15 text-sky-400',
-    joke: 'You and the TMDB hive mind share one brain cell. Perfectly balanced.',
+    joke: 'You and everyone else share one brain cell. Perfectly balanced.',
   }
 }
 
@@ -105,8 +105,8 @@ export function CriticScoreSlide({ data, label }: StorySlideProps) {
     diff === null
       ? '—'
       : diff > 0
-        ? `+${diff.toFixed(1)}★ vs TMDB`
-        : `${diff.toFixed(1)}★ vs TMDB`
+        ? `+${diff.toFixed(1)}★ vs others`
+        : `${diff.toFixed(1)}★ vs others`
 
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
@@ -130,7 +130,7 @@ export function CriticScoreSlide({ data, label }: StorySlideProps) {
 
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
             <p className="text-[11px] uppercase tracking-wider text-zinc-400">
-              TMDB Avg
+              Others Avg
             </p>
             <p className="mt-1 text-3xl font-bold text-zinc-300">
               {tmdbAvg !== null ? `${tmdbAvg.toFixed(1)}★` : '—'}

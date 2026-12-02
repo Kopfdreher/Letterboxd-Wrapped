@@ -19,7 +19,7 @@ export function HotTakesSlide({ data, label }: StorySlideProps) {
       <div className="space-y-3">
         {hotTakes.length === 0 ? (
           <p className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 text-sm text-zinc-400">
-            Rate more films to unlock your hottest takes vs. TMDB.
+            Rate more watches to unlock your hottest takes vs. others.
           </p>
         ) : (
           hotTakes.map((take) => {
@@ -46,7 +46,7 @@ export function HotTakesSlide({ data, label }: StorySlideProps) {
                     {take.title}
                   </p>
                   <p className="mt-0.5 text-xs text-zinc-400">
-                    You: {take.userRating}★ · TMDB: {take.tmdbRating}★
+                    You: {take.userRating}★ · Others: {take.tmdbRating}★
                   </p>
                   {take.review && (
                     <p className="mt-1 line-clamp-8 text-[11px] italic leading-snug text-zinc-300">
@@ -69,9 +69,7 @@ export function HotTakesSlide({ data, label }: StorySlideProps) {
         )}
       </div>
 
-      <p className="text-xs text-zinc-500">
-        Compared to TMDB community average
-      </p>
+      <p className="text-xs text-zinc-500">Compared to others&apos; average</p>
     </div>
   )
 }

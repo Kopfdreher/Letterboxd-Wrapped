@@ -138,7 +138,7 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
                 <span className="shrink-0 text-xs text-zinc-400">
                   {topDirector.averageRating
                     ? `${topDirector.averageRating}★ avg`
-                    : `${topDirector.count} films`}
+                    : `${topDirector.count} watches`}
                 </span>
               </div>
             </div>
@@ -166,7 +166,7 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
                   {topActor.name}
                 </p>
                 <span className="shrink-0 text-xs text-zinc-400">
-                  {topActor.count} {topActor.count === 1 ? 'film' : 'films'}
+                  {topActor.count} {topActor.count === 1 ? 'watch' : 'watches'}
                 </span>
               </div>
             </div>
@@ -189,7 +189,7 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
                 <span className="shrink-0 text-xs text-zinc-400">
                   {lovedGenre.averageRating
                     ? `${lovedGenre.averageRating}★ avg`
-                    : `${lovedGenre.count} films`}
+                    : `${lovedGenre.count} watches`}
                 </span>
               </div>
               <p className="text-[11px] leading-snug text-zinc-400">
