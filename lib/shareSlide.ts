@@ -27,6 +27,8 @@ export async function shareSlide({
       canvasWidth: 1080,
       canvasHeight: 1920,
       pixelRatio: 3,
+      backgroundColor: '#09090b',
+      cacheBust: true,
       filter: (node) => {
         if (
           node instanceof HTMLElement &&
@@ -52,21 +54,23 @@ export async function shareSlide({
           files: [file],
           title,
         })
+        return
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') {
           return
         }
-        throw err
+        // Fall through to PNG download if Web Share fails (e.g. expired user activation)
       }
-      return
     }
 
     const objectUrl = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = objectUrl
     link.download = filename
+    document.body.appendChild(link)
     link.click()
-    URL.revokeObjectURL(objectUrl)
+    document.body.removeChild(link)
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
   } finally {
     controls.resume()
   }
