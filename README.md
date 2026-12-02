@@ -1,25 +1,60 @@
+![Letterboxd Wrapped](Letterboxd-Wrapped.png)
+
 # Letterboxd Wrapped
 
-A stateless Next.js + Tailwind CSS app that generates a **2026 (from last 50)** and **Last 50** Letterboxd Wrapped summary from a user's public RSS feed and TMDB metadata, with shareable image card export.
+Turn any public Letterboxd profile into a **Wrapped** summary in seconds — no account, login, or data export required.
 
-## Tech Stack & Dependencies
+**Try it live:** [letterboxd-wrapped.com](https://letterboxd-wrapped.com)
 
-Built on Next.js 16 (App Router, TypeScript, React 19 + React Compiler) and Tailwind CSS v4:
+## Features
 
-- **`fast-xml-parser`** — Parses Letterboxd RSS XML while preserving `letterboxd:*` and `tmdb:*` tags.
-- **`p-queue`** — Throttles TMDB API requests (`concurrency: 10`, `intervalCap: 20`, `interval: 1000`).
-- **`motion`** — UI animations and transitions.
-- **`lucide-react`** — Icons.
-- **`html-to-image`** — Exports the shareable Wrapped summary card as an image.
+- **Instant & Stateless:** Enter any public Letterboxd username (or try the built-in **Demo Profile**) — nothing is stored in a database.
+- **2026 & Last 50 Views:** Switch between your **2026** logs (from your last 50 entries) and your **Last 50** films overall with zero extra API calls.
+- **Interactive Story Mode:** Tap through a 9:16 Wrapped story with progress bars, pause/resume, and one-click PNG slide export.
+- **Shareable Summary Card:** Export a clean summary card as a PNG image.
+- **Deep Stats & Hot Takes:** Explore top genres, decades, directors, ratings, critic score comparisons, and your biggest hot takes against TMDB averages.
 
-Native patterns:
+## Getting Started
 
-- **HTTP & Retries:** Native `fetch` + `AbortSignal.timeout(5000)` + lightweight retry helper for `429`/`5xx`.
-- **State:** React `useState` holds the fetched Wrapped JSON so switching between **2026** and **Last 50** tabs makes zero extra API calls.
+1. **Install dependencies** (uses `pnpm`):
 
-## Architecture
+   ```bash
+   pnpm install
+   ```
 
-No database or cache is used; a single Route Handler orchestrates the pipeline per request:
+2. **Add your TMDB API read access token** in `.env.local`:
+
+   ```bash
+   TMDB_ACCESS_TOKEN=your_tmdb_bearer_token
+   ```
+
+3. **Run the development server:**
+
+   ```bash
+   pnpm dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Scripts
+
+- `pnpm dev` — Start the Next.js dev server
+- `pnpm build` — Build for production
+- `pnpm start` — Start the production server
+- `pnpm lint` — Run `oxlint`
+- `pnpm format` / `pnpm format:check` — Format or check formatting with `oxfmt`
+- `pnpm typecheck` — Run `tsc --noEmit`
+
+## How It Works
+
+A single Next.js Route Handler fetches the user's public Letterboxd RSS feed, enriches up to 50 movie logs with TMDB metadata, and returns the computed stats to the client:
+
+- **Framework:** Next.js 16 (App Router, TypeScript, React 19 + React Compiler) & Tailwind CSS v4
+- **RSS Parsing:** `fast-xml-parser` (preserves `letterboxd:*` and `tmdb:*` tags)
+- **TMDB Throttling:** `p-queue` (`concurrency: 10`, `intervalCap: 20`, `interval: 1000`) with native `fetch`, `AbortSignal.timeout(5000)`, and retries for `429`/`5xx`
+- **UI & Export:** `motion`, `lucide-react`, and `html-to-image`
+
+## Project Structure
 
 ```text
 letterboxd-wrapped/
@@ -46,37 +81,6 @@ letterboxd-wrapped/
     ├── shareSlide.ts                    # Exports current story slide as PNG (html-to-image)
     └── format.ts                        # Formatting helpers
 ```
-
-## Getting Started
-
-1. Install dependencies (uses `pnpm`):
-
-   ```bash
-   pnpm install
-   ```
-
-2. Set your TMDB API read access token in `.env.local`:
-
-   ```bash
-   TMDB_ACCESS_TOKEN=your_tmdb_bearer_token
-   ```
-
-3. Run the development server:
-
-   ```bash
-   pnpm dev
-   ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Scripts
-
-- `pnpm dev` — Start the Next.js dev server
-- `pnpm build` — Build for production
-- `pnpm start` — Start the production server
-- `pnpm lint` — Run `oxlint`
-- `pnpm format` / `pnpm format:check` — Format or check formatting with `oxfmt`
-- `pnpm typecheck` — Run `tsc --noEmit`
 
 ## Deploy on Vercel
 
