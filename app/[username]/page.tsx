@@ -18,7 +18,13 @@ function StoryLoadingFallback({ label }: { label: string }) {
 
 function UserStoryContent() {
   const params = useParams<{ username: string }>()
-  const username = decodeURIComponent(params.username ?? '').trim()
+  const rawUsername = params.username ?? ''
+  let username = rawUsername.trim()
+  try {
+    username = decodeURIComponent(rawUsername).trim()
+  } catch {
+    // Keep rawUsername if percent-decoding fails
+  }
 
   const [bundle, setBundle] = useState<WrappedBundle | null>(null)
   const [error, setError] = useState<string | null>(null)

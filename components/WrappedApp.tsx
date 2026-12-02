@@ -10,6 +10,20 @@ interface WrappedAppProps {
   initialUsername?: string
 }
 
+async function fetchWrapped(
+  clean: string,
+  signal?: AbortSignal,
+): Promise<{ data?: WrappedData; error?: string }> {
+  const res = await fetch(`/api/wrapped/${encodeURIComponent(clean)}`, {
+    signal,
+  })
+  const body = await res.json()
+  if (!res.ok) {
+    return { error: body.error ?? 'Something went wrong.' }
+  }
+  return { data: body }
+}
+
 export function WrappedApp({ initialUsername }: WrappedAppProps) {
   const router = useRouter()
   const [username, setUsername] = useState(initialUsername ?? '')
@@ -22,17 +36,10 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
     if (!clean) return
 
     const controller = new AbortController()
-
-    fetch(`/api/wrapped/${encodeURIComponent(clean)}`, {
-      signal: controller.signal,
-    })
-      .then(async (res) => {
-        const body = await res.json()
-        if (!res.ok) {
-          setError(body.error ?? 'Something went wrong.')
-          return
-        }
-        setData(body)
+    fetchWrapped(clean, controller.signal)
+      .then((result) => {
+        if (result.error) setError(result.error)
+        else if (result.data) setData(result.data)
       })
       .catch((err: unknown) => {
         if (err instanceof Error && err.name === 'AbortError') return
@@ -43,9 +50,26 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
           setLoading(false)
         }
       })
-
     return () => controller.abort()
   }, [initialUsername])
+
+  const handleRetry = () => {
+    const clean = initialUsername?.trim()
+    if (!clean) return
+    setError(null)
+    setLoading(true)
+    fetchWrapped(clean)
+      .then((result) => {
+        if (result.error) setError(result.error)
+        else if (result.data) setData(result.data)
+      })
+      .catch(() => {
+        setError('Network error. Please try again.')
+      })
+      .finally(() => {
+        setLoading(false)
+      })
+  }
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -86,9 +110,18 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
         {error ? (
           <div
             role="alert"
-            className="rounded-2xl border border-red-900/60 bg-red-950/40 p-4 text-center text-red-300"
+            className="flex flex-col items-center gap-3 rounded-2xl border border-red-900/60 bg-red-950/40 p-4 text-center text-red-300"
           >
-            {error}
+            <p>{error}</p>
+            {initialUsername ? (
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="rounded-lg border border-red-800/80 bg-red-900/40 px-3 py-1.5 text-xs font-medium text-red-200 transition hover:bg-red-900/70"
+              >
+                Try again
+              </button>
+            ) : null}
           </div>
         ) : null}
 
