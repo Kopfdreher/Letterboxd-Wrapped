@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState, type FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
 import type { WrappedData } from '@/lib/analytics'
 import { SearchForm } from '@/components/SearchForm'
 import { WrappedView } from '@/components/WrappedView'
@@ -25,7 +24,6 @@ async function fetchWrapped(
 }
 
 export function WrappedApp({ initialUsername }: WrappedAppProps) {
-  const router = useRouter()
   const [username, setUsername] = useState(initialUsername ?? '')
   const [data, setData] = useState<WrappedData | null>(null)
   const [loading, setLoading] = useState(Boolean(initialUsername))
@@ -75,7 +73,7 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
     e.preventDefault()
     const clean = username.trim()
     if (!clean) return
-    router.push(`/${encodeURIComponent(clean)}`)
+    window.location.assign(`/${encodeURIComponent(clean)}`)
   }
 
   return (
