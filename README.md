@@ -54,34 +54,6 @@ A single Next.js Route Handler fetches the user's public Letterboxd RSS feed, en
 - **TMDB Throttling:** `p-queue` (`concurrency: 10`, `intervalCap: 20`, `interval: 1000`) with native `fetch`, `AbortSignal.timeout(5000)`, and retries for `429`/`5xx`
 - **UI & Export:** `motion`, `lucide-react`, and `html-to-image`
 
-## Project Structure
-
-```text
-letterboxd-wrapped/
-├── app/
-│   ├── page.tsx                         # Home page with username search & Demo Profile
-│   ├── [username]/page.tsx              # Direct shareable route for a user's Wrapped
-│   └── api/wrapped/[username]/route.ts  # Orchestrator (export const maxDuration = 30)
-├── components/
-│   ├── WrappedApp.tsx                   # Client state, 2026 / Last-50 tab switching, data fetching
-│   ├── WrappedView.tsx                  # Main Wrapped layout & sections
-│   ├── SearchForm.tsx                   # Username input & Demo Profile trigger
-│   ├── StatsGrid.tsx                    # Summary stats cards
-│   ├── BarList.tsx                      # Horizontal bar charts (genres, decades, directors, etc.)
-│   ├── HotTakesGrid.tsx                 # Rating vs. TMDB average hot takes
-│   ├── ShareCard.tsx                    # Exportable summary card (html-to-image)
-│   └── story/                           # Interactive 9:16 Wrapped story viewer & slides
-│       ├── WrappedStoryShell.tsx        # Story player, progress bars, pause/resume, PNG share icon
-│       └── slides/                      # Story slides (Intro, Genres, Verdicts, Podiums, CriticScore, HotTakes, Summary)
-└── lib/
-    ├── letterboxd.ts                    # Fetch RSS (no-store), strip lists, extract up to 50 movie logs
-    ├── tmdb.ts                          # Deduplicate IDs, p-queue + retry fetch, strip fields
-    ├── analytics.ts                     # Pure functions computing 2026 & Last-50 stats
-    ├── toStoryUsers.ts                  # Maps WrappedBundle into story decks & slide sequence
-    ├── shareSlide.ts                    # Exports current story slide as PNG (html-to-image)
-    └── format.ts                        # Formatting helpers
-```
-
 ## Deploy on Vercel
 
 Deploy to Vercel with `TMDB_ACCESS_TOKEN` configured in Environment Variables and **Fluid Compute** enabled (the route handler sets `export const maxDuration = 30`).
