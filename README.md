@@ -4,7 +4,7 @@
 
 Turn any public Letterboxd profile into a **Wrapped** summary in seconds — no account, login, or data export required.
 
-**Try it live:** [letterboxd-wrapped.com](https://letterboxd-wrapped.com)
+**Try it live:** [letterboxdwrapped.com](https://letterboxdwrapped.com)
 
 ## Features
 
