@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.0.0 (2026-12-03)
+
+
+### Features
+
+* **story:** add smart avg tagging ([1f2e96d](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/1f2e96d8816723262adabaee0592fd086546c77c))
+* **story:** polish slide layouts, decode RSS titles, and clean up top bar ([232468d](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/232468d176d2d49c78c8e3d0b40ae06cd5f28709))
+
+
+### Bug Fixes
+
+* handle malformed username URIs and add retry button on load error ([3d74ecb](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/3d74ecbff825e55671cd6e22d251d193c1f917c5))
+* share button ([8240772](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/8240772834b016b31c05a248f80f6d99d0dcb70b))
+* use full page load when navigating from search bar ([bc10983](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/bc109837c30d6cf6c34d0e2a18bd25f4fe1acca6))
+* wording ([985d2da](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/985d2da319d881d4cb30f7746f3555b9f5cf1213))
