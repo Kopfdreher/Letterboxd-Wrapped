@@ -9,12 +9,12 @@ interface ShareSlideOptions {
 }
 
 /**
- * Captures a 9:16 story slide at 1080x1920 and shares it via Web Share API or PNG download.
+ * Captures a story slide at its rendered size with 3x pixel ratio and shares it via Web Share API or PNG download.
  */
 export async function shareSlide({
   element,
   filename,
-  title,
+  title: _title,
   controls,
 }: ShareSlideOptions): Promise<void> {
   if (!element) return
@@ -22,10 +22,6 @@ export async function shareSlide({
 
   try {
     const blob = await toBlob(element, {
-      width: 360,
-      height: 640,
-      canvasWidth: 1080,
-      canvasHeight: 1920,
       pixelRatio: 3,
       backgroundColor: '#09090b',
       cacheBust: true,
@@ -52,7 +48,6 @@ export async function shareSlide({
       try {
         await navigator.share({
           files: [file],
-          title,
         })
         return
       } catch (err) {
