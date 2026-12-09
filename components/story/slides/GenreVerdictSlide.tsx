@@ -55,9 +55,6 @@ function GenreCard({
 
 export function GenreVerdictSlide({ data, label }: StorySlideProps) {
   const mostWatched = data.topGenres[0]
-  const posters = data.hotTakes
-    .map((t) => t.posterUrl)
-    .filter((p): p is string => Boolean(p))
 
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
@@ -74,21 +71,21 @@ export function GenreVerdictSlide({ data, label }: StorySlideProps) {
           icon={Film}
           accentClass="text-emerald-400"
           item={mostWatched}
-          posterUrl={posters[0] ?? data.backdrops[0]}
+          posterUrl={mostWatched?.posterUrl ?? data.backdrops[0]}
         />
         <GenreCard
           badge="Most Loved"
           icon={Heart}
           accentClass="text-rose-400"
           item={data.mostLovedGenre}
-          posterUrl={posters[1] ?? data.backdrops[1]}
+          posterUrl={data.mostLovedGenre?.posterUrl ?? data.backdrops[1]}
         />
         <GenreCard
           badge="Most Disliked"
           icon={ThumbsDown}
           accentClass="text-amber-400"
           item={data.mostDislikedGenre}
-          posterUrl={posters[2] ?? data.backdrops[2]}
+          posterUrl={data.mostDislikedGenre?.posterUrl ?? data.backdrops[2]}
         />
       </div>
 
