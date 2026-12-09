@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.3...v1.1.0) (2026-12-09)
+
+
+### Features
+
+* unify neo-brutalist design and update story palette ([#20](https://github.com/Kopfdreher/Letterboxd-Wrapped/issues/20)) ([8d1add5](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/8d1add59e58d11737d83e214d75d0d3da909421a))
+
 ## [1.0.3](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.2...v1.0.3) (2026-12-09)
 
 
