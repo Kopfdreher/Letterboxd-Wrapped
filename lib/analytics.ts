@@ -10,6 +10,7 @@ export interface RankedItem {
   count: number
   averageRating: number | null
   profileUrl?: string | null
+  posterUrl?: string | null
 }
 
 export interface HotTake {
@@ -73,6 +74,10 @@ interface StatBucket {
   ratingSum: number
   ratedCount: number
   profilePath: string | null
+  bestMovieRating: number
+  bestMoviePosterPath: string | null
+  worstMovieRating: number
+  worstMoviePosterPath: string | null
 }
 
 const recordStat = (
@@ -80,8 +85,10 @@ const recordStat = (
   name: string,
   rating: number | null,
   profilePath: string | null = null,
+  posterPath: string | null = null,
 ) => {
   const existing = map.get(name)
+  const score = rating ?? -1
   if (existing) {
     existing.count++
     if (rating !== null) {
@@ -91,12 +98,31 @@ const recordStat = (
     if (!existing.profilePath && profilePath) {
       existing.profilePath = profilePath
     }
+    if (
+      posterPath &&
+      (!existing.bestMoviePosterPath || score > existing.bestMovieRating)
+    ) {
+      existing.bestMovieRating = score
+      existing.bestMoviePosterPath = posterPath
+    }
+    if (
+      posterPath &&
+      (!existing.worstMoviePosterPath ||
+        (rating !== null && rating < existing.worstMovieRating))
+    ) {
+      existing.worstMovieRating = rating ?? Infinity
+      existing.worstMoviePosterPath = posterPath
+    }
   } else {
     map.set(name, {
       count: 1,
       ratingSum: rating ?? 0,
       ratedCount: rating !== null ? 1 : 0,
       profilePath,
+      bestMovieRating: posterPath ? score : -1,
+      bestMoviePosterPath: posterPath,
+      worstMovieRating: posterPath && rating !== null ? rating : Infinity,
+      worstMoviePosterPath: posterPath,
     })
   }
 }
@@ -113,6 +139,9 @@ const toRankedItems = (
         ? round1(bucket.ratingSum / bucket.ratedCount)
         : null,
     ...(includeProfile ? { profileUrl: toProfileUrl(bucket.profilePath) } : {}),
+    ...(bucket.bestMoviePosterPath
+      ? { posterUrl: toPosterUrl(bucket.bestMoviePosterPath) }
+      : {}),
   }))
 
 const sortByCountThenRating = (
@@ -149,11 +178,16 @@ const pickByRating = (
   })
 
   const [name, bucket] = pool[0]
+  const posterPath =
+    direction === 'lowest'
+      ? bucket.worstMoviePosterPath
+      : bucket.bestMoviePosterPath
   return {
     name,
     count: bucket.count,
     averageRating: round1(bucket.ratingSum / bucket.ratedCount),
     ...(includeProfile ? { profileUrl: toProfileUrl(bucket.profilePath) } : {}),
+    ...(posterPath ? { posterUrl: toPosterUrl(posterPath) } : {}),
   }
 }
 
@@ -208,7 +242,13 @@ export const buildWrapped = (
 
     if (tmdb.runtime) totalMinutes += tmdb.runtime
     for (const genre of tmdb.genres) {
-      recordStat(genreStats, genre, entry.rating)
+      recordStat(
+        genreStats,
+        genre,
+        entry.rating,
+        null,
+        entry.tmdb?.posterPath ?? null,
+      )
     }
     for (const director of tmdb.directors) {
       recordStat(

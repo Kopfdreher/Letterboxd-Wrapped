@@ -41,8 +41,8 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
   const topHotTake = data.hotTakes[0]
   const topDirector = data.mostLovedDirector ?? data.topDirectors[0]
   const topActor = data.topCast[0]
-  const lovedGenre = data.mostLovedGenre ?? data.topGenres[0]
-  const genreSentence = getGenreSentence(lovedGenre?.name)
+  const mostWatchedGenre = data.topGenres[0]
+  const genreSentence = getGenreSentence(mostWatchedGenre?.name)
   const ratingDiff =
     data.averageRating !== null && data.averageTmdbRating !== null
       ? Math.round((data.averageRating - data.averageTmdbRating) * 10) / 10
@@ -178,18 +178,17 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
         <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
           <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
             <Heart className="h-3.5 w-3.5 text-emerald-400" />
-            Most Loved Genre
+            Most Watched Genre
           </div>
-          {lovedGenre ? (
+          {mostWatchedGenre ? (
             <div className="mt-1 space-y-1">
               <div className="flex items-baseline justify-between gap-2">
                 <p className="truncate text-sm font-bold text-white">
-                  {lovedGenre.name}
+                  {mostWatchedGenre.name}
                 </p>
                 <span className="shrink-0 text-xs text-zinc-400">
-                  {lovedGenre.averageRating
-                    ? `${lovedGenre.averageRating}★ avg`
-                    : `${lovedGenre.count} watches`}
+                  {mostWatchedGenre.count}{' '}
+                  {mostWatchedGenre.count === 1 ? 'watch' : 'watches'}
                 </span>
               </div>
               <p className="text-[11px] leading-snug text-zinc-400">
