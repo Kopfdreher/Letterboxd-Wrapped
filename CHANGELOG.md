@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.1...v1.0.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **share:** components render correctly ([467c26a](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/467c26a7c0dc353ab54dffb3039aa4656b6944ac))
+* **share:** components render correctly ([f754d89](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/f754d891c2ff36ca88ece1ecc5495df092972278))
+
 ## [1.0.1](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.0...v1.0.1) (2026-12-09)
 
 
