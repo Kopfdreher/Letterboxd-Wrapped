@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.0...v1.0.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* formatter settings ([622c2a3](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/622c2a3434a4b24e30ec120ec436891dd3264b1d))
+
 ## 1.0.0 (2026-12-09)
 
 
