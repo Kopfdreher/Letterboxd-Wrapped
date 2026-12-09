@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.2...v1.0.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **genre:** use genre-matched movie posters and most-watched summary ([1844102](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/18441028a2f167dcf9ceb42ef4cfac21a15e178c))
+* **genre:** use genre-matched movie posters and most-watched summary ([a34403e](https://github.com/Kopfdreher/Letterboxd-Wrapped/commit/a34403e1713a2fa21451c3a0144e3e9c86473a10))
+
 ## [1.0.2](https://github.com/Kopfdreher/Letterboxd-Wrapped/compare/v1.0.1...v1.0.2) (2026-12-09)
 
 
