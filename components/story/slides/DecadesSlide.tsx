@@ -2,6 +2,7 @@
 
 import { motion } from 'motion/react'
 import { Calendar } from 'lucide-react'
+import { StoryMediaCard } from '../StoryMediaCard'
 import type { StorySlideProps } from './IntroSlide'
 
 export function DecadesSlide({ data, label }: StorySlideProps) {
@@ -12,7 +13,7 @@ export function DecadesSlide({ data, label }: StorySlideProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
       <div className="space-y-1">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
           {label} · Decades
         </p>
         <h2 className="text-2xl font-bold text-white">When It Was Made</h2>
@@ -45,7 +46,7 @@ export function DecadesSlide({ data, label }: StorySlideProps) {
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                   <div
-                    className="h-full rounded-full bg-emerald-400"
+                    className="h-full rounded-full bg-[#FF5C35]"
                     style={{ width: `${widthPct}%` }}
                   />
                 </div>
@@ -55,17 +56,16 @@ export function DecadesSlide({ data, label }: StorySlideProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-emerald-400">
-          <Calendar className="h-5 w-5" />
-        </div>
-        <div className="min-w-0">
+      <StoryMediaCard
+        fallback={<Calendar className="h-6 w-6 text-[#FF5C35]" />}
+      >
+        <div className="space-y-0.5 p-3">
           <p className="text-[11px] uppercase tracking-wider text-zinc-400">
             Top Era
           </p>
-          <p className="truncate text-sm font-semibold text-white">{topEra}</p>
+          <p className="truncate text-sm font-bold text-white">{topEra}</p>
         </div>
-      </div>
+      </StoryMediaCard>
     </div>
   )
 }

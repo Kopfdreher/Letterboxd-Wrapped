@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { Clapperboard, Flame, Heart, Share2, User } from 'lucide-react'
 import { shareSlide } from '@/lib/shareSlide'
 import { getCriticVerdict } from './CriticScoreSlide'
+import { StoryMediaCard } from '../StoryMediaCard'
 import type { StorySlideProps } from './IntroSlide'
 
 const GENRE_SENTENCES: Record<string, string> = {
@@ -28,7 +29,7 @@ const GENRE_SENTENCES: Record<string, string> = {
   western: 'Dusty horizons and standoffs still hit different.',
 }
 
-function getGenreSentence(genreName: string | undefined): string {
+export function getGenreSentence(genreName: string | undefined): string {
   if (!genreName) return 'A year of cinema that was unmistakably yours.'
   const key = genreName.toLowerCase()
   return GENRE_SENTENCES[key] ?? `Nobody loved ${genreName} quite like you did.`
@@ -70,7 +71,7 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
       className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100"
     >
       <div className="space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
           {label} · Best Of
         </p>
         <h2 className="truncate text-2xl font-bold text-white">
@@ -82,56 +83,56 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
       </div>
 
       <div className="space-y-2.5">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-            <Flame className="h-3.5 w-3.5 text-emerald-400" />
-            #1 Hot Take
-          </div>
-          {topHotTake ? (
-            <div className="mt-1.5 flex items-center gap-3">
-              {topHotTake.posterUrl && (
-                <img
-                  src={topHotTake.posterUrl}
-                  alt={topHotTake.title}
-                  className="h-12 w-8 shrink-0 rounded-md bg-zinc-800 object-cover"
-                />
-              )}
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-baseline justify-between gap-2">
+        <div className="space-y-1.5">
+          <StoryMediaCard
+            imageUrl={topHotTake?.posterUrl}
+            imageAlt={topHotTake?.title ?? '#1 Hot Take'}
+            mediaWidthClass="w-14"
+            roundedClass="rounded-xl"
+          >
+            <div className="p-3">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                <Flame className="h-3.5 w-3.5 text-[#FF5C35]" />
+                #1 Hot Take
+              </div>
+              {topHotTake ? (
+                <div className="mt-1 flex items-baseline justify-between gap-2">
                   <p className="truncate text-sm font-bold text-white">
                     {topHotTake.title}
                   </p>
-                  <span className="shrink-0 text-xs font-medium text-emerald-400">
+                  <span
+                    className={`shrink-0 text-xs font-medium ${
+                      topHotTake.diff >= 0 ? 'text-[#00C26E]' : 'text-red-400'
+                    }`}
+                  >
                     {topHotTake.userRating}★
                   </span>
                 </div>
-                {topHotTake.review && (
-                  <p className="line-clamp-6 text-[11px] italic leading-snug text-zinc-300">
-                    &ldquo;{topHotTake.review}&rdquo;
-                  </p>
-                )}
-              </div>
+              ) : (
+                <p className="mt-1 text-sm text-zinc-500">—</p>
+              )}
             </div>
-          ) : (
-            <p className="mt-1 text-sm text-zinc-500">—</p>
+          </StoryMediaCard>
+          {topHotTake?.review && (
+            <p className="line-clamp-3 px-1 text-[11px] italic leading-snug text-zinc-300">
+              &ldquo;{topHotTake.review}&rdquo;
+            </p>
           )}
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-            <Clapperboard className="h-3.5 w-3.5 text-emerald-400" />
-            Most Liked Director
-          </div>
-          {topDirector ? (
-            <div className="mt-1.5 flex items-center gap-3">
-              {topDirector.profileUrl && (
-                <img
-                  src={topDirector.profileUrl}
-                  alt={topDirector.name}
-                  className="h-10 w-10 shrink-0 rounded-full bg-zinc-800 object-cover"
-                />
-              )}
-              <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
+        <StoryMediaCard
+          imageUrl={topDirector?.profileUrl}
+          imageAlt={topDirector?.name ?? 'Most Liked Director'}
+          mediaWidthClass="w-14"
+          roundedClass="rounded-xl"
+        >
+          <div className="p-3">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              <Clapperboard className="h-3.5 w-3.5 text-[#FF5C35]" />
+              Most Liked Director
+            </div>
+            {topDirector ? (
+              <div className="mt-1 flex items-baseline justify-between gap-2">
                 <p className="truncate text-sm font-bold text-white">
                   {topDirector.name}
                 </p>
@@ -141,27 +142,25 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
                     : `${topDirector.count} watches`}
                 </span>
               </div>
-            </div>
-          ) : (
-            <p className="mt-1 text-sm text-zinc-500">—</p>
-          )}
-        </div>
-
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-            <User className="h-3.5 w-3.5 text-emerald-400" />
-            Most Watched Actor
+            ) : (
+              <p className="mt-1 text-sm text-zinc-500">—</p>
+            )}
           </div>
-          {topActor ? (
-            <div className="mt-1.5 flex items-center gap-3">
-              {topActor.profileUrl && (
-                <img
-                  src={topActor.profileUrl}
-                  alt={topActor.name}
-                  className="h-10 w-10 shrink-0 rounded-full bg-zinc-800 object-cover"
-                />
-              )}
-              <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
+        </StoryMediaCard>
+
+        <StoryMediaCard
+          imageUrl={topActor?.profileUrl}
+          imageAlt={topActor?.name ?? 'Most Watched Actor'}
+          mediaWidthClass="w-14"
+          roundedClass="rounded-xl"
+        >
+          <div className="p-3">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              <User className="h-3.5 w-3.5 text-[#FF5C35]" />
+              Most Watched Actor
+            </div>
+            {topActor ? (
+              <div className="mt-1 flex items-baseline justify-between gap-2">
                 <p className="truncate text-sm font-bold text-white">
                   {topActor.name}
                 </p>
@@ -169,15 +168,15 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
                   {topActor.count} {topActor.count === 1 ? 'watch' : 'watches'}
                 </span>
               </div>
-            </div>
-          ) : (
-            <p className="mt-1 text-sm text-zinc-500">—</p>
-          )}
-        </div>
+            ) : (
+              <p className="mt-1 text-sm text-zinc-500">—</p>
+            )}
+          </div>
+        </StoryMediaCard>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
+        <div className="rounded-xl border-2 border-black bg-zinc-900 p-3 shadow-[4px_4px_0px_0px_#000]">
           <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-            <Heart className="h-3.5 w-3.5 text-emerald-400" />
+            <Heart className="h-3.5 w-3.5 text-[#FF5C35]" />
             Most Watched Genre
           </div>
           {mostWatchedGenre ? (
@@ -208,7 +207,7 @@ export function SummarySlide({ data, label, pause, resume }: StorySlideProps) {
           disabled={sharing}
           onClick={handleShare}
           onPointerDown={(e) => e.stopPropagation()}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-black bg-[#FACC15] px-4 py-3 text-sm font-bold text-[#111111] shadow-[4px_4px_0px_0px_#000] transition hover:bg-[#fde047] disabled:opacity-60"
         >
           <Share2 className="h-4 w-4" />
           {sharing ? 'Rendering 1080×1920…' : 'Share Wrapped'}

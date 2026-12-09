@@ -48,7 +48,7 @@ export function IntroSlide({ data, label }: StorySlideProps) {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/75 to-zinc-950/60" />
 
       <div className="relative z-10 space-y-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
           <Film className="h-3.5 w-3.5" />
           {label}
         </span>
@@ -72,11 +72,9 @@ export function IntroSlide({ data, label }: StorySlideProps) {
         <div className="space-y-2 text-lg leading-snug font-medium text-zinc-200">
           <p>
             You watched{' '}
-            <span className="font-bold text-emerald-400">
-              {data.movieCount}
-            </span>{' '}
+            <span className="font-bold text-[#FF5C35]">{data.movieCount}</span>{' '}
             {movieWord} and{' '}
-            <span className="font-bold text-emerald-400">{data.tvCount}</span>{' '}
+            <span className="font-bold text-[#FACC15]">{data.tvCount}</span>{' '}
             {showWord}.
           </p>
           <p className="text-zinc-300">{preferenceLine}</p>

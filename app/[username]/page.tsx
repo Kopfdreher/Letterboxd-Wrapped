@@ -1,11 +1,12 @@
 'use client'
 
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { ArrowLeft, Loader2 } from 'lucide-react'
+import { StoryBackground } from '@/components/story/StoryBackground'
 import { WrappedStoryShell } from '@/components/story/WrappedStoryShell'
-import type { WrappedBundle } from '@/lib/toStoryUsers'
+import { resolveWrappedBundle, type WrappedBundle } from '@/lib/toStoryUsers'
 
 function StoryLoadingFallback({ label }: { label: string }) {
   return (
@@ -63,9 +64,30 @@ function UserStoryContent() {
     }
   }, [username])
 
+  const posterUrls = useMemo(() => {
+    if (!bundle) return []
+    const resolved = resolveWrappedBundle(bundle)
+    const datasets = [resolved.year2026, resolved.last50].filter(
+      (d): d is NonNullable<typeof d> => Boolean(d),
+    )
+    const urls = new Set<string>()
+    for (const d of datasets) {
+      for (const h of d.hotTakes) {
+        if (h.posterUrl) urls.add(h.posterUrl)
+      }
+      for (const g of d.topGenres) {
+        if (g.posterUrl) urls.add(g.posterUrl)
+      }
+      if (d.topDecade?.posterUrl) urls.add(d.topDecade.posterUrl)
+      if (d.mostLovedGenre?.posterUrl) urls.add(d.mostLovedGenre.posterUrl)
+    }
+    return Array.from(urls)
+  }, [bundle])
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <StoryBackground posterUrls={posterUrls} />
+      <div className="relative z-10 flex items-center justify-between">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-emerald-400"
@@ -92,15 +114,19 @@ function UserStoryContent() {
         </div>
       )}
 
-      {bundle && !loading && <WrappedStoryShell bundle={bundle} />}
+      {bundle && !loading && (
+        <div className="relative z-10">
+          <WrappedStoryShell bundle={bundle} />
+        </div>
+      )}
     </>
   )
 }
 
 export default function UserStoryPage() {
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-8 text-zinc-100">
-      <div className="mx-auto max-w-md space-y-6">
+    <main className="relative min-h-screen px-4 py-8 text-zinc-100">
+      <div className="pointer-events-none relative z-10 mx-auto max-w-md space-y-6 [&>*]:pointer-events-auto">
         <Suspense fallback={<StoryLoadingFallback label="Loading Wrapped…" />}>
           <UserStoryContent />
         </Suspense>

@@ -143,7 +143,7 @@ export function WrappedStoryShell({ bundle }: WrappedStoryShellProps) {
 
   return (
     <div className="relative mx-auto flex w-full max-w-[400px] flex-col items-center gap-3">
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 shadow-2xl select-none">
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border-2 border-black bg-zinc-950 font-[family-name:var(--font-display)] shadow-[8px_8px_0px_0px_#000] select-none">
         {/* Progress bars */}
         <div
           data-share-ignore="true"
@@ -175,7 +175,7 @@ export function WrappedStoryShell({ bundle }: WrappedStoryShellProps) {
           data-share-ignore="true"
           className="absolute inset-x-3 top-6 z-30 flex items-center justify-between gap-2"
         >
-          <div className="flex items-center rounded-full bg-zinc-950/70 px-2.5 py-1 text-xs font-medium text-zinc-200 backdrop-blur-md">
+          <div className="flex items-center rounded-full border-2 border-black bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-100 shadow-[2px_2px_0px_0px_#000]">
             <span className="max-w-[140px] truncate">@{username}</span>
           </div>
 
@@ -184,7 +184,7 @@ export function WrappedStoryShell({ bundle }: WrappedStoryShellProps) {
               type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Resume story' : 'Pause story'}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/70 text-zinc-200 backdrop-blur-md transition hover:bg-zinc-900"
+              className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-zinc-900 text-zinc-100 shadow-[2px_2px_0px_0px_#000] transition hover:bg-zinc-800 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
             >
               {isPaused ? (
                 <Play className="h-3.5 w-3.5" />
@@ -198,7 +198,7 @@ export function WrappedStoryShell({ bundle }: WrappedStoryShellProps) {
               onClick={handleShare}
               disabled={isSharing}
               aria-label="Share this slide"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-zinc-950 shadow-lg transition hover:bg-emerald-400 disabled:opacity-60"
+              className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-emerald-400 text-black shadow-[2px_2px_0px_0px_#000] transition hover:bg-emerald-300 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60"
             >
               <Share2 className="h-3.5 w-3.5" />
             </button>

@@ -2,7 +2,9 @@
 
 import { motion } from 'motion/react'
 import { Film } from 'lucide-react'
+import { StoryMediaCard } from '../StoryMediaCard'
 import type { StorySlideProps } from './IntroSlide'
+import { getGenreSentence } from './SummarySlide'
 
 export function GenresSlide({ data, label }: StorySlideProps) {
   const topGenres = data.topGenres.slice(0, 5)
@@ -11,7 +13,7 @@ export function GenresSlide({ data, label }: StorySlideProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
       <div className="space-y-1">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
           {label} · Top Genres
         </p>
         <h2 className="text-2xl font-bold text-white">What You Watched</h2>
@@ -44,7 +46,7 @@ export function GenresSlide({ data, label }: StorySlideProps) {
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                   <div
-                    className="h-full rounded-full bg-emerald-400"
+                    className="h-full rounded-full bg-[#FF5C35]"
                     style={{ width: `${widthPct}%` }}
                   />
                 </div>
@@ -54,19 +56,19 @@ export function GenresSlide({ data, label }: StorySlideProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-emerald-400">
-          <Film className="h-5 w-5" />
-        </div>
-        <div className="min-w-0">
+      <StoryMediaCard fallback={<Film className="h-6 w-6 text-[#FF5C35]" />}>
+        <div className="space-y-0.5 p-3">
           <p className="text-[11px] uppercase tracking-wider text-zinc-400">
             Top Vibe
           </p>
-          <p className="truncate text-sm font-semibold text-white">
+          <p className="truncate text-sm font-bold text-white">
             {topGenres[0]?.name ?? 'Eclectic'}
           </p>
+          <p className="text-[11px] leading-snug text-zinc-400">
+            {getGenreSentence(topGenres[0]?.name)}
+          </p>
         </div>
-      </div>
+      </StoryMediaCard>
     </div>
   )
 }

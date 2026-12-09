@@ -2,6 +2,7 @@
 
 import { Film, Heart, ThumbsDown } from 'lucide-react'
 import type { RankedItem } from '@/lib/analytics'
+import { StoryMediaCard } from '../StoryMediaCard'
 import type { StorySlideProps } from './IntroSlide'
 
 function GenreCard({
@@ -18,21 +19,12 @@ function GenreCard({
   posterUrl?: string | null
 }) {
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-3.5">
-      {posterUrl ? (
-        <>
-          <img
-            src={posterUrl}
-            alt={item?.name ?? badge}
-            className="h-14 w-10 shrink-0 rounded-lg object-cover bg-zinc-800"
-          />
-        </>
-      ) : (
-        <div className="flex h-14 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-500">
-          <Icon className="h-5 w-5" />
-        </div>
-      )}
-      <div className="min-w-0 flex-1">
+    <StoryMediaCard
+      imageUrl={posterUrl}
+      imageAlt={item?.name ?? badge}
+      fallback={<Icon className="h-6 w-6" />}
+    >
+      <div className="p-3.5">
         <div
           className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider ${accentClass}`}
         >
@@ -49,7 +41,7 @@ function GenreCard({
           </p>
         )}
       </div>
-    </div>
+    </StoryMediaCard>
   )
 }
 

@@ -33,7 +33,7 @@ export function StatsSlide({ data, label }: StorySlideProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
       <div className="space-y-1">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#FF5C35]">
           {label} · By the Numbers
         </p>
         <h2 className="text-2xl font-bold text-white">Your Screen Time</h2>
@@ -48,10 +48,10 @@ export function StatsSlide({ data, label }: StorySlideProps) {
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.35, delay: index * 0.12 }}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4"
+              className="rounded-2xl border-2 border-black bg-zinc-900 p-4 shadow-[4px_4px_0px_0px_#000]"
             >
               <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-400">
-                <Icon className="h-4 w-4 text-emerald-400" />
+                <Icon className="h-4 w-4 text-[#FF5C35]" />
                 {card.title}
               </div>
               <p className="mt-1.5 text-2xl font-bold text-white">
