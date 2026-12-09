@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { motion } from 'motion/react'
 import { Download, Loader2 } from 'lucide-react'
 import type { WrappedData } from '@/lib/analytics'
 import { BarList } from '@/components/BarList'
@@ -42,22 +41,17 @@ export function WrappedView({
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="space-y-8"
-    >
+    <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-zinc-400">
+        <p className="rounded-xl border-2 border-black bg-[#FAF6EE] px-4 py-2 text-sm text-zinc-700 shadow-[4px_4px_0px_0px_#000]">
           Showing results for{' '}
-          <span className="font-semibold text-zinc-100">@{data.username}</span>
+          <span className="font-bold text-[#111111]">@{data.username}</span>
         </p>
         <button
           type="button"
           onClick={handleDownload}
           disabled={exporting}
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-100 transition hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl border-2 border-black bg-[#FACC15] px-4 py-2 text-sm font-bold text-[#111111] shadow-[4px_4px_0px_0px_#000] transition hover:bg-[#fde047] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] disabled:opacity-50"
         >
           {exporting ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -69,11 +63,11 @@ export function WrappedView({
       </div>
 
       {data.count < 5 && (
-        <div className="rounded-2xl border border-amber-900/60 bg-amber-950/30 p-4 text-sm text-amber-200">
+        <div className="rounded-2xl border-2 border-black bg-[#FEF3C7] p-4 text-sm text-[#111111] shadow-[4px_4px_0px_0px_#000]">
           Only {data.count} diary {data.count === 1 ? 'entry' : 'entries'}{' '}
-          found. Letterboxd&apos;s RSS feed only includes films logged to your
-          Diary with a date—movies marked &ldquo;Watched&rdquo; without a date
-          are not exposed.
+          found. Letterboxd&apos;s feed only includes films logged to your Diary
+          with a date—movies marked &ldquo;Watched&rdquo; without a date are not
+          included.
         </div>
       )}
 
@@ -86,26 +80,26 @@ export function WrappedView({
             total > 0 ? Math.round((data.movieCount / total) * 100) : 50
           const tvPct = total > 0 ? 100 - moviePct : 50
           return (
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 flex flex-col justify-between space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
-                Movies vs. Shows
+            <div className="flex flex-col justify-between space-y-4 rounded-2xl border-2 border-black bg-[#FAF6EE] p-5 text-[#111111] shadow-[6px_6px_0px_0px_#000]">
+              <h2 className="font-[family-name:var(--font-display)] text-base font-bold">
+                Movies vs. shows
               </h2>
               <div className="space-y-2">
-                <div className="flex justify-between text-sm font-medium">
-                  <span className="text-emerald-400">
+                <div className="flex justify-between text-sm font-semibold">
+                  <span className="text-[#008A4E]">
                     {data.movieCount} Movies ({moviePct}%)
                   </span>
-                  <span className="text-sky-400">
+                  <span className="text-[#2563EB]">
                     {data.tvCount} Shows ({tvPct}%)
                   </span>
                 </div>
-                <div className="flex h-3 w-full overflow-hidden rounded-full bg-zinc-800">
+                <div className="flex h-3.5 w-full overflow-hidden rounded-full border-2 border-black bg-[#EDE6D8]">
                   <div
-                    className="h-full bg-emerald-500 transition-all duration-500"
+                    className="h-full bg-[#00C26E] transition-all duration-500"
                     style={{ width: `${moviePct}%` }}
                   />
                   <div
-                    className="h-full bg-sky-500 transition-all duration-500"
+                    className="h-full bg-[#2563EB] transition-all duration-500"
                     style={{ width: `${tvPct}%` }}
                   />
                 </div>
@@ -310,6 +304,6 @@ export function WrappedView({
       </section>
 
       <ShareCard data={data} cardRef={shareCardRef} />
-    </motion.div>
+    </div>
   )
 }

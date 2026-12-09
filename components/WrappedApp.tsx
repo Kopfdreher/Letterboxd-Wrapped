@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import type { WrappedData } from '@/lib/analytics'
 import { SearchForm } from '@/components/SearchForm'
+import { StoryBackground } from '@/components/story/StoryBackground'
 import { WrappedView } from '@/components/WrappedView'
 
 interface WrappedAppProps {
@@ -77,45 +78,48 @@ export function WrappedApp({ initialUsername }: WrappedAppProps) {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-12 text-zinc-100">
-      <div className="mx-auto max-w-4xl space-y-10">
-        <header className="space-y-3 text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Letterboxd <span className="text-emerald-400">Last 50</span>
-          </h1>
-          <p className="text-zinc-400">
-            Enter a public Letterboxd username to analyze their most recent
-            diary logs with TMDB data.
-          </p>
-        </header>
+    <main className="relative flex min-h-screen flex-col justify-center px-4 py-12 text-zinc-100">
+      <StoryBackground />
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-4xl space-y-10 [&>*]:pointer-events-auto">
+        <div className="mx-auto max-w-xl space-y-6 rounded-2xl border-2 border-black bg-[#141413]/95 p-6 text-[#FAF6EE] shadow-[8px_8px_0px_0px_#000] backdrop-blur-md sm:p-8">
+          <header className="space-y-3 text-center font-[family-name:var(--font-display)]">
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Letterboxd Last 50
+            </h1>
+            <p className="font-sans text-zinc-300">
+              Enter a public Letterboxd username to see what your last 50 diary
+              entries say about your taste.
+            </p>
+          </header>
 
-        <SearchForm
-          username={username}
-          loading={loading}
-          onChange={setUsername}
-          onSubmit={handleSubmit}
-        />
+          <SearchForm
+            username={username}
+            loading={loading}
+            onChange={setUsername}
+            onSubmit={handleSubmit}
+          />
+        </div>
 
         {loading ? (
           <div
             role="status"
-            className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-400"
+            className="rounded-2xl border-2 border-black bg-[#FAF6EE] p-8 text-center font-medium text-[#111111] shadow-[6px_6px_0px_0px_#000]"
           >
-            Fetching Letterboxd RSS and enriching with TMDB...
+            Reading your last 50 diary entries...
           </div>
         ) : null}
 
         {error ? (
           <div
             role="alert"
-            className="flex flex-col items-center gap-3 rounded-2xl border border-red-900/60 bg-red-950/40 p-4 text-center text-red-300"
+            className="flex flex-col items-center gap-3 rounded-2xl border-2 border-black bg-[#FFE4DE] p-5 text-center text-[#111111] shadow-[6px_6px_0px_0px_#000]"
           >
-            <p>{error}</p>
+            <p className="font-medium">{error}</p>
             {initialUsername ? (
               <button
                 type="button"
                 onClick={handleRetry}
-                className="rounded-lg border border-red-800/80 bg-red-900/40 px-3 py-1.5 text-xs font-medium text-red-200 transition hover:bg-red-900/70"
+                className="rounded-xl border-2 border-black bg-[#FF5C35] px-4 py-2 text-xs font-bold text-white shadow-[3px_3px_0px_0px_#000] transition hover:bg-[#ff471a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
                 Try again
               </button>

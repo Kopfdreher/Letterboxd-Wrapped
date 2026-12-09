@@ -10,16 +10,16 @@ export function PeopleSlide({ data, label }: StorySlideProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-6 pt-16 text-zinc-100">
       <div className="space-y-1">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
           {label} · Collaborators
         </p>
         <h2 className="text-2xl font-bold text-white">Favorite People</h2>
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+        <div className="rounded-2xl border-2 border-black bg-zinc-900 p-4 shadow-[4px_4px_0px_0px_#000]">
           <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-            <Clapperboard className="h-3.5 w-3.5 text-emerald-400" />
+            <Clapperboard className="h-3.5 w-3.5 text-[#FF5C35]" />
             Most Watched Directors / Creators
           </div>
           {directors.length === 0 ? (
@@ -34,7 +34,7 @@ export function PeopleSlide({ data, label }: StorySlideProps) {
                   <span className="truncate font-medium text-white">
                     {idx + 1}. {person.name}
                   </span>
-                  <span className="shrink-0 text-xs text-emerald-400">
+                  <span className="shrink-0 text-xs text-[#00C26E]">
                     {person.count}×
                   </span>
                 </li>
@@ -43,9 +43,9 @@ export function PeopleSlide({ data, label }: StorySlideProps) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+        <div className="rounded-2xl border-2 border-black bg-zinc-900 p-4 shadow-[4px_4px_0px_0px_#000]">
           <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-            <Users className="h-3.5 w-3.5 text-emerald-400" />
+            <Users className="h-3.5 w-3.5 text-[#FF5C35]" />
             Most-Watched Cast
           </div>
           {cast.length === 0 ? (

@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { motion } from 'motion/react'
 import { Flame } from 'lucide-react'
 import type { HotTake } from '@/lib/analytics'
 
@@ -8,20 +7,17 @@ export function HotTakesGrid({ hotTakes }: { hotTakes: HotTake[] }) {
 
   return (
     <section className="space-y-4">
-      <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-400">
-        <Flame className="h-4 w-4 text-orange-400" aria-hidden="true" />
-        Top 3 Hottest Takes (You vs. TMDB)
+      <h2 className="inline-flex items-center gap-2 rounded-xl border-2 border-black bg-[#FACC15] px-3.5 py-1.5 font-[family-name:var(--font-display)] text-sm font-bold text-[#111111] shadow-[4px_4px_0px_0px_#000]">
+        <Flame className="h-4 w-4 text-[#FF5C35]" aria-hidden="true" />
+        Top 3 hottest takes (you vs. TMDB)
       </h2>
       <div className="grid gap-4 sm:grid-cols-3">
-        {hotTakes.map((take, idx) => {
+        {hotTakes.map((take) => {
           const isHigher = take.diff > 0
           return (
-            <motion.article
+            <article
               key={take.title}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: idx * 0.08 }}
-              className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60"
+              className="overflow-hidden rounded-2xl border-2 border-black bg-[#FAF6EE] text-[#111111] shadow-[6px_6px_0px_0px_#000]"
             >
               {take.posterUrl ? (
                 <Image
@@ -30,31 +26,33 @@ export function HotTakesGrid({ hotTakes }: { hotTakes: HotTake[] }) {
                   width={342}
                   height={513}
                   unoptimized
-                  className="h-64 w-full object-cover"
+                  className="h-64 w-full border-b-2 border-black object-cover"
                 />
               ) : (
-                <div className="flex h-64 items-center justify-center bg-zinc-800 text-sm text-zinc-500">
+                <div className="flex h-64 items-center justify-center border-b-2 border-black bg-[#EDE6D8] text-sm text-zinc-600">
                   No poster
                 </div>
               )}
               <div className="space-y-2 p-4">
-                <h3 className="truncate font-semibold">{take.title}</h3>
+                <h3 className="truncate font-[family-name:var(--font-display)] font-bold">
+                  {take.title}
+                </h3>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-zinc-400">
+                  <span className="text-zinc-600">
                     You {take.userRating}★ · TMDB {take.tmdbRating}★
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-xs font-semibold ${
+                    className={`rounded-full border border-black px-2 py-0.5 font-mono text-xs font-bold ${
                       isHigher
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-orange-500/20 text-orange-300'
+                        ? 'bg-[#A7F3D0] text-[#111111]'
+                        : 'bg-[#FECACA] text-[#111111]'
                     }`}
                   >
                     {isHigher ? `+${take.diff}` : take.diff}
                   </span>
                 </div>
               </div>
-            </motion.article>
+            </article>
           )
         })}
       </div>
