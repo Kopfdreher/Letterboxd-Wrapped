@@ -12,9 +12,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "fast-xml-parser": "^5.12.1",
-    "html-to-image": "^2.3.7",
-    "lucide-react": "^1.94.0",
+    "fast-xml-parser": "^5.12.2",
+    "html-to-image": "^2.3.53",
+    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "p-queue": "^10.0.0",
@@ -27,8 +27,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tailwindcss": "4.3.5",
     "typescript": "^7"
   },
